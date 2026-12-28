@@ -231,3 +231,4 @@ data/raw/*
 data/clean/*
 data/cache/
 !data/raw/sample_milestone1.csv
+.DS_Store
