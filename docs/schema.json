@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DiscoveryEngineItem",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "relevant",
+    "group_type",
+    "group_size",
+    "amount_hint",
+    "speaker_role",
+    "stage",
+    "settle_method",
+    "speed_signal",
+    "app_mentioned",
+    "trust_issue",
+    "messaged_group_outside_app",
+    "tone",
+    "themes",
+    "expectation_text",
+    "unmet_need",
+    "rationale"
+  ],
+  "properties": {
+    "relevant": { "type": "boolean" },
+    "group_type": {
+      "type": "string",
+      "enum": ["trip_friends", "flatmates", "couple", "colleagues", "family", "unspecified"]
+    },
+    "group_size": {
+      "type": "string",
+      "enum": ["2", "3_4", "5_6", "7_plus", "not_stated"]
+    },
+    "amount_hint": {
+      "type": "string",
+      "enum": ["small", "medium", "large", "not_stated"]
+    },
+    "speaker_role": {
+      "type": "string",
+      "enum": ["creator_payer", "debtor", "both", "observer", "not_stated"]
+    },
+    "stage": {
+      "type": "string",
+      "enum": ["adding", "waiting", "settling", "after_settling", "not_stated"]
+    },
+    "settle_method": {
+      "type": "string",
+      "enum": ["in_app", "upi_outside", "cash", "not_settled", "not_stated"]
+    },
+    "speed_signal": {
+      "type": "string",
+      "enum": ["within_week", "longer", "never", "not_stated"]
+    },
+    "app_mentioned": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["google_pay", "splitwise", "phonepe", "paytm", "whatsapp", "other_app", "none"]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "trust_issue": {
+      "type": "string",
+      "enum": ["none", "amount_unclear", "balance_wrong_or_stale", "doubt_who_paid", "not_stated"]
+    },
+    "messaged_group_outside_app": {
+      "type": "string",
+      "enum": ["yes", "no", "not_stated"]
+    },
+    "tone": {
+      "type": "string",
+      "enum": ["complaint", "neutral", "praise"]
+    },
+    "themes": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["theme_id", "quote", "confidence"],
+        "properties": {
+          "theme_id": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "quote": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "confidence": { "type": "integer", "minimum": 1, "maximum": 1, "description": "Always 1 (schema constant)" }
+        }
+      }
+    },
+    "expectation_text": {
+      "anyOf": [
+        { "type": "string", "maxLength": 120 },
+        { "type": "null" }
+      ]
+    },
+    "unmet_need": {
+      "anyOf": [
+        { "type": "string", "maxLength": 120 },
+        { "type": "null" }
+      ]
+    },
+    "rationale": { "type": "string", "maxLength": 200 }
+  }
+}

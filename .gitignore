@@ -72,6 +72,10 @@ instance/
 # Sphinx documentation
 docs/_build/
 
+# Pipeline caches and derived outputs (may contain user text)
+data/cache/
+data/clean/
+
 # PyBuilder
 .pybuilder/
 target/
@@ -221,3 +225,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.env
+data/raw/*
+data/clean/*
+data/cache/
+!data/raw/sample_milestone1.csv
