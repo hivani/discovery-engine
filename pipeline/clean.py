@@ -25,6 +25,10 @@ UPI_RE = re.compile(
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
+# Only app store reviews are subject to the --date-from/--date-to window.
+# Reddit, blogs and YouTube keep all dates as long as they parse.
+DATE_WINDOW_SOURCES = {"google play", "apple app store", "app_review"}
+
 
 def mask_text(text: str) -> tuple[str, dict[str, int]]:
     """Mask emails, phones, and UPI IDs. Returns (masked_text, counts)."""
@@ -51,18 +55,32 @@ def mask_text(text: str) -> tuple[str, dict[str, int]]:
     return masked, counts
 
 
-def _in_date_range(date_str: str, date_from: str | None, date_to: str | None) -> bool:
-    # If no range is specified, keep everything.
+def _uses_date_window(source: str) -> bool:
+    return (source or "").strip().lower() in DATE_WINDOW_SOURCES
+
+
+def _in_date_range(
+    date_str: str,
+    date_from: str | None,
+    date_to: str | None,
+    *,
+    source: str = "",
+) -> bool:
+    # If no range is specified, keep everything (unchanged).
     if not date_from and not date_to:
         return True
     ds = (date_str or "").strip()
-    # Rows with missing/unparseable dates are dropped when a range filter is active.
-    if not DATE_RE.match(ds):
-        return False
-    if date_from and ds < date_from:
-        return False
-    if date_to and ds > date_to:
-        return False
+    if _uses_date_window(source):
+        # App store reviews: require YYYY-MM-DD and apply the window.
+        if not DATE_RE.match(ds):
+            return False
+        if date_from and ds < date_from:
+            return False
+        if date_to and ds > date_to:
+            return False
+        return True
+    # Other sources: no date-window filtering at all; keep all their dates
+    # (date parseability is validated separately by pipeline/check_raw.py).
     return True
 
 
@@ -89,15 +107,19 @@ def clean_rows(
         "rows_in": len(rows),
         "rows_out": 0,
         "dropped_out_of_range": 0,
+        "dropped_date_by_source": {},
         "dropped_duplicate": 0,
         "masks": {"email": 0, "phone": 0, "upi": 0},
         "date_from": date_from,
         "date_to": date_to,
+        "date_window_sources": sorted(DATE_WINDOW_SOURCES),
     }
 
     for row in rows:
-        if not _in_date_range(row.get("date", ""), date_from, date_to):
+        if not _in_date_range(row.get("date", ""), date_from, date_to, source=row.get("source", "")):
             report["dropped_out_of_range"] += 1
+            src = (row.get("source") or "").strip() or "(empty)"
+            report["dropped_date_by_source"][src] = report["dropped_date_by_source"].get(src, 0) + 1
             continue
 
         norm = normalize_text(row.get("text", ""))
@@ -152,6 +174,9 @@ def main() -> None:
         rp.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print(json.dumps(report, indent=2, ensure_ascii=False))
+    print("Date drops by source:")
+    for src, n in sorted(report["dropped_date_by_source"].items()):
+        print(f"  {src}: {n}")
 
 
 if __name__ == "__main__":

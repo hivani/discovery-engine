@@ -17,8 +17,8 @@ class Milestone2Tests(unittest.TestCase):
         cleaned, report = clean.clean_rows(rows, date_from="2026-01-01", date_to="2026-12-31")
 
         self.assertEqual(report["rows_in"], 7)
-        self.assertEqual(report["rows_out"], 5)
-        self.assertEqual(report["dropped_out_of_range"], 1)
+        self.assertEqual(report["rows_out"], 6)
+        self.assertEqual(report["dropped_out_of_range"], 0)
         self.assertEqual(report["dropped_duplicate"], 1)
         self.assertEqual(report["masks"], {"email": 1, "phone": 3, "upi": 1})
 
@@ -33,7 +33,8 @@ class Milestone2Tests(unittest.TestCase):
         )
         self.assertIn("[PHONE]", by_id["c4"])
         self.assertNotIn("c2", by_id)
-        self.assertNotIn("c6", by_id)
+        # c6 is Reddit (2025-01-01): date window applies only to app store reviews.
+        self.assertIn("c6", by_id)
 
         # No raw personal data remains in any cleaned text.
         all_text = " ".join(r["text"] for r in cleaned)
@@ -91,12 +92,12 @@ class Milestone2Tests(unittest.TestCase):
                 )
 
         self.assertEqual(summary["items_total"], 5)
-        self.assertEqual(summary["prefilter_passed"], 4)
-        self.assertEqual(summary["prefilter_rejected"], 1)
-        self.assertEqual(summary["llm_ok"], 4)
-        self.assertEqual(summary["relevant_yes"], 4)
-        self.assertEqual(summary["relevant_no"], 1)
-        self.assertEqual(len(seen_prompts), 4)
+        self.assertEqual(summary["prefilter_passed"], 5)
+        self.assertEqual(summary["prefilter_rejected"], 0)
+        self.assertEqual(summary["llm_ok"], 5)
+        self.assertEqual(summary["relevant_yes"], 5)
+        self.assertEqual(summary["relevant_no"], 0)
+        self.assertEqual(len(seen_prompts), 5)
         all_prompts = " ".join(seen_prompts)
         for marker in ["[PHONE]", "[EMAIL]", "[UPI]"]:
             self.assertIn(marker, all_prompts)
