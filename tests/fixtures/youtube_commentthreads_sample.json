@@ -1,0 +1,29 @@
+{
+  "nextPageToken": "TOKEN2",
+  "items": [
+    {
+      "snippet": {
+        "topLevelComment": {
+          "snippet": {
+            "authorDisplayName": "PERSON_A",
+            "authorChannelUrl": "http://www.youtube.com/channel/UC_PERSON_A",
+            "textDisplay": "Use splitwise for trips, works great",
+            "publishedAt": "2026-04-01T12:00:00Z"
+          }
+        }
+      },
+      "replies": {
+        "comments": [
+          {
+            "snippet": {
+              "authorDisplayName": "PERSON_B",
+              "authorChannelUrl": "http://www.youtube.com/channel/UC_PERSON_B",
+              "textDisplay": "Google Pay split also fine for small groups",
+              "publishedAt": "2026-04-02T08:30:00Z"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

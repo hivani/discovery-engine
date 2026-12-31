@@ -1,0 +1,26 @@
+{
+  "feed": {
+    "entry": [
+      {
+        "im:name": {"label": "Example App"},
+        "id": {"label": "https://apps.apple.com/in/app/example/id123456789"}
+      },
+      {
+        "id": {"label": "1000000001"},
+        "title": {"label": "Very useful"},
+        "content": {"label": "Split with friends worked well on our trip.", "attributes": {"type": "text"}},
+        "updated": {"label": "2026-03-10T10:20:30-07:00"},
+        "author": {"name": {"label": "SHOULD_NOT_BE_STORED"}, "uri": {"label": "https://example.com/user"}, "label": ""},
+        "im:rating": {"label": "5"}
+      },
+      {
+        "id": {"label": "1000000002"},
+        "title": {"label": "Needs work"},
+        "content": {"label": "I could not find my old split after update."},
+        "updated": {"label": "2026-02-01T01:02:03-07:00"},
+        "author": {"name": {"label": "PERSON_NAME"}},
+        "im:rating": {"label": "2"}
+      }
+    ]
+  }
+}
