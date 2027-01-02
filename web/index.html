@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discovery Engine — shared expenses</title>
+<style>
+  :root { --ink:#152238; --muted:#4a5b73; --blue:#0b5cab; --blue-bg:#e9f2fc; --orange:#a85100; --orange-bg:#fff1e3; --line:#cbd5e1; --bg:#f7f9fc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; font-size:16px; line-height:1.55; color:var(--ink); background:var(--bg); }
+  main { max-width:1120px; margin:0 auto; padding:24px 20px 80px; }
+  header { background:var(--blue); color:#fff; padding:28px 20px; }
+  header .inner { max-width:1120px; margin:0 auto; }
+  header a { color:#fff; text-decoration:underline; }
+  h1 { font-size:30px; margin:0 0 8px; }
+  h2 { font-size:22px; margin:32px 0 12px; border-bottom:2px solid var(--line); padding-bottom:6px; }
+  h3 { font-size:18px; margin:20px 0 8px; }
+  p { margin:8px 0; }
+  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px 20px; margin-top:18px; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:16px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--blue-bg); }
+  .num { text-align:right; white-space:nowrap; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:12px; font-weight:600; font-size:16px; }
+  .draft { background:var(--orange-bg); color:var(--orange); border:1px solid var(--orange); }
+  .ok { background:var(--blue-bg); color:var(--blue); border:1px solid var(--blue); }
+  .pending { background:#f1f5f9; color:var(--muted); border:1px solid var(--line); }
+  .notice { background:var(--orange-bg); color:var(--orange); border-left:5px solid var(--orange); padding:10px 14px; margin:12px 0; }
+  textarea { width:100%; min-height:110px; font:inherit; padding:10px; border:1px solid var(--line); border-radius:6px; }
+  button { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--blue); background:var(--blue); color:#fff; cursor:pointer; margin:6px 6px 6px 0; }
+  button.secondary { background:#fff; color:var(--blue); }
+  button:disabled { opacity:0.6; cursor:not-allowed; }
+  pre { background:#f1f5f9; border:1px solid var(--line); border-radius:6px; padding:12px; overflow:auto; max-height:420px; font-size:16px; }
+  ul { padding-left:22px; }
+  .status-line { font-weight:600; }
+</style>
+</head>
+<body>
+<header><div class="inner">
+  <h1 id="page-title">Discovery Engine</h1>
+  <p id="page-subtitle">Why shared expenses in Google Pay stay open — public evidence, aggregates only.</p>
+  <p><a id="repo-link" href="#">Project repository</a></p>
+</div></header>
+<main>
+  <section id="numbers"><h2>Key numbers and funnel</h2><div id="numbers-body"><p class="status-line">◌ Loading…</p></div></section>
+
+  <section id="testbox"><h2>Try the tagger on your own text</h2>
+    <div class="notice" role="note">⚠ <strong>Privacy:</strong> text you paste is sent to the model provider for processing. Nothing is stored by us. Do not paste phone numbers, email addresses, UPI ids, bank details or other personal data — masking runs before the model call, but please use fictional or public text only.</div>
+    <p>Up to 5 items, at most 2,000 characters each. Pre-computed sections on this page still work if the test box fails.</p>
+    <textarea id="item-text" placeholder="Paste one public post about sharing or settling money in a group…"></textarea>
+    <div><button id="add-item" type="button">Add item</button><button id="run-test" type="button">Run test</button><button id="clear-items" class="secondary" type="button">Clear</button></div>
+    <ul id="item-list"></ul>
+    <p id="test-status" class="status-line"></p>
+    <pre id="test-output">Results will appear here.</pre>
+  </section>
+
+  <section id="collection"><h2>How data was gathered</h2><div id="collection-body"></div></section>
+  <section id="themes-method"><h2>How themes were found</h2><div id="themes-method-body"></div></section>
+  <section id="insights"><h2>Insights</h2><div id="insights-body"></div></section>
+  <section id="biases"><h2>Biases</h2><div id="biases-body"></div></section>
+  <section id="quality"><h2>Quality</h2><div id="quality-body"></div></section>
+  <section id="comparison"><h2>Engine vs research</h2><div id="comparison-body"></div></section>
+  <section id="questions"><h2>Answers to the brief's questions</h2><div id="questions-body"></div></section>
+  <section id="limits"><h2>Limits</h2><div id="limits-body"></div></section>
+</main>
+<script>
+'use strict';
+const state = { results:null, research:null, quality:null, codebook:null, config:null, items:[] };
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined && text !== null) n.textContent = String(text); if (cls) n.className = cls; return n; };
+const metricLabel = (m) => (m && m.label) ? m.label : 'pending';
+const pending = (v) => (v === undefined || v === null || v === '') ? 'pending' : String(v);
+
+function pill(text, kind) { return el('span', (kind === 'draft' ? '◐ ' : kind === 'ok' ? '✓ ' : '◌ ') + text, 'pill ' + (kind || 'pending')); }
+
+function table(headers, rows) {
+  const t = el('table');
+  const head = el('thead'), hr = el('tr');
+  headers.forEach((h) => hr.appendChild(el('th', h)));
+  head.appendChild(hr); t.appendChild(head);
+  const body = el('tbody');
+  rows.forEach((r) => { const tr = el('tr'); r.forEach((c) => tr.appendChild(typeof c === 'object' && c.nodeType ? c : el('td', pending(c)))); body.appendChild(tr); });
+  t.appendChild(body);
+  return t;
+}
+
+async function loadJSON(name) {
+  try { const r = await fetch(name, { cache:'no-store' }); if (!r.ok) return null; return await r.json(); }
+  catch (_) { return null; }
+}
+
+function renderNumbers() {
+  const box = $('numbers-body'); box.replaceChildren();
+  const r = state.results;
+  if (!r) { box.appendChild(pill('Data unavailable — results.json could not be loaded', 'pending')); return; }
+  const h = r.headline || {};
+  box.appendChild(el('p', 'All percentages are “at least” counts with the denominator shown; cells with denominator under 5 are marked n<5. Counts are quote-verified and use codebook ' + pending(h.codebook_version) + ' with model ' + pending(h.model_id) + '.'));
+  box.appendChild(table(['Measure', 'Result'], [
+    ['Rows tagged', el('td', pending(h.items_total))],
+    ['Tagged ok', el('td', pending(h.tagged_ok))],
+    ['Tagging complete', el('td', h.tagging_complete === true ? '✓ Yes' : h.tagging_complete === false ? '⚠ No (2 rows failed schema validation)' : 'pending')],
+    ['Relevant tagged rows', el('td', pending(h.relevant))],
+    ['Dropped quotes', el('td', pending(h.dropped_quotes))],
+    ['Rows corrected by hand', el('td', pending(h.rows_corrected))]
+  ]));
+  const f = r.funnel || {};
+  const stages = ['collected','after_dedupe','relevant','tagged_relevant'];
+  const labels = { collected:'Collected', after_dedupe:'After dedupe', relevant:'Relevant candidates', tagged_relevant:'Tagged relevant' };
+  const sources = new Set();
+  stages.forEach((s) => Object.keys((f[s] && f[s].per_source) || {}).forEach((k) => sources.add(k)));
+  const rows = stages.map((s) => [labels[s], pending(f[s] && f[s].overall), ...Array.from(sources).sort().map((src) => pending((f[s] && f[s].per_source && f[s].per_source[src]) || 0))]);
+  box.appendChild(el('h3', 'Funnel overall and per source'));
+  box.appendChild(table(['Stage', 'Overall', ...Array.from(sources).sort()], rows));
+}
+
+function renderCollection() {
+  const box = $('collection-body'); box.replaceChildren();
+  const c = state.config;
+  if (!c) { box.appendChild(pill('Data unavailable — config.json could not be loaded', 'pending')); return; }
+  box.appendChild(el('p', pending(c.collection_notes)));
+  const f = state.results && state.results.funnel && state.results.funnel.collected;
+  box.appendChild(table(['Source', 'Collection route', 'Rows collected'],
+    (c.collection_routes || []).map((x) => [x.source, x.route, pending(f && f.per_source && f.per_source[x.source])])));
+  box.appendChild(el('p', pending(c.business_metric)));
+}
+
+function renderThemesMethod() {
+  const box = $('themes-method-body'); box.replaceChildren();
+  box.appendChild(el('p', 'Open coding first: the model listed up to 4 topics per relevant item in its own words with a verbatim quote, with no theme list given. A person then grouped those topics into codebook v1 (10 themes). After open coding on 15 new Apple Splitwise rows, two themes were added for codebook v2: general_praise and settling_outside_app, with empty draft can_act labels reviewed against the brief constraints.'));
+  box.appendChild(el('p', 'Stated limitation: the same 15 Apple Splitwise rows were used both to build codebook v2 and to count with it, so the v2 counts for those two themes are not an independent check. See docs/codebook_changelog.md.'));
+  box.appendChild(el('p', 'Every theme quote is checked in code against the source text after normalising whitespace, case and quote marks; invented quotes are dropped. Unknown theme ids are dropped.'));
+}
+
+function renderInsights() {
+  const box = $('insights-body'); box.replaceChildren();
+  const r = state.results, cb = state.codebook;
+  if (!r) { box.appendChild(pill('Data unavailable — results.json could not be loaded', 'pending')); return; }
+  const byTheme = {};
+  (cb && cb.themes || []).forEach((t) => { byTheme[t.id] = t; });
+  const rows = (r.themes || []).map((t) => {
+    const meta = byTheme[t.theme_id] || {};
+    const ai = t.ai_only || t.overall || {};
+    const ah = t.after_human_corrections || {};
+    const tone = t.by_tone || {};
+    const src = t.by_source || {};
+    const canAct = meta.can_act ? pill(meta.can_act + ' (draft)', 'draft') : pill('pending', 'pending');
+    return [t.name || t.theme_id, metricLabel(ai), metricLabel(ah),
+      'complaint ' + metricLabel(tone.complaint) + '; neutral ' + metricLabel(tone.neutral) + '; praise ' + metricLabel(tone.praise),
+      Object.keys(src).sort().map((k) => k + ': ' + metricLabel(src[k])).join('; '),
+      t.pooled_equal_weight_per_source ? t.pooled_equal_weight_per_source.label : 'pending',
+      canAct]
+  });
+  box.appendChild(el('p', 'Theme shares are “at least” because the model can miss second themes. Pooled equal-weight uses only sources with at least 8 relevant items; others are listed as excluded (too few).'));
+  box.appendChild(table(['Theme', 'AI only (overall)', 'After human corrections', 'Tone shares', 'Per source', 'Pooled equal-weight', 'Can the product act? (draft)'], rows));
+  const ts = r.tone_shares && r.tone_shares.overall;
+  if (ts) box.appendChild(el('p', 'Overall tone: complaint ' + metricLabel(ts.complaint) + '; neutral ' + metricLabel(ts.neutral) + '; praise ' + metricLabel(ts.praise) + '.'));
+}
+
+function renderBiases() {
+  const box = $('biases-body'); box.replaceChildren();
+  box.appendChild(el('ul', [
+    el('li', 'Complainers are over-represented in public posts and app reviews. Tone is tagged so theme shares are treated as signals for ranking, not real prevalence.'),
+    el('li', 'Silent settlements leave no public trace: expenses that settled quietly rarely produce a post. The private survey covers fast settlers instead; it is kept separate from engine data.'),
+    el('li', 'Source imbalance: app reviews make up most of the data (Google Play and Apple Splitwise). Per-source results and an equal-weight pooled figure are reported so one source cannot dominate.')
+  ]));
+}
+
+function renderQuality() {
+  const box = $('quality-body'); box.replaceChildren();
+  const q = state.quality;
+  if (!q || q.status !== 'run') {
+    box.appendChild(pill('◌ Not run yet — label the blind golden set first', 'pending'));
+    box.appendChild(el('p', 'Once data/golden/golden_labels.csv is filled, run python3 -m pipeline.eval_golden (see docs/RUN_LATER.md).'));
+    return;
+  }
+  const rows = [
+    ['Golden set size', pending(q.golden_n)],
+    ['Relevant agreement', metricLabel(q.relevant_agreement)],
+    ['Main theme match', metricLabel(q.main_theme_match)],
+    ['Exact theme-set match', metricLabel(q.exact_theme_set_match)],
+    ['group_type agreement', metricLabel(q.per_field_agreement && q.per_field_agreement.group_type)],
+    ['speaker_role agreement', metricLabel(q.per_field_agreement && q.per_field_agreement.speaker_role)],
+    ['Dropped quotes (golden / all tagged)', pending(q.dropped_quotes && q.dropped_quotes.golden) + ' / ' + pending(q.dropped_quotes && q.dropped_quotes.all_tagged)]
+  ];
+  box.appendChild(table(['Check', 'Result'], rows));
+  if (q.repeatability && q.repeatability.status === 'run') {
+    box.appendChild(el('h3', 'Repeatability'));
+    box.appendChild(el('ul', (q.repeatability.runs || []).map((x) => el('li', 'Run ' + x.run + ': main theme match ' + metricLabel(x.main_theme_match)))));
+  } else {
+    box.appendChild(el('p', 'Repeatability: not run yet.'));
+  }
+}
+
+function researchLabel(path, key) {
+  const s = state.research;
+  if (!s || s.status !== 'ok') return 'pending';
+  let cur = s;
+  for (const p of path) { cur = cur && cur[p]; }
+  if (!cur) return 'pending';
+  return key && cur[key] ? metricLabel(cur[key]) : metricLabel(cur);
+}
+
+function comparisonTable() {
+  const r = state.results;
+  const engineThemes = {};
+  (r && r.themes || []).forEach((t) => { engineThemes[t.theme_id] = t; });
+  const trust5 = researchLabel(['trust_distribution'], 'Fully trust (5/5)') !== 'pending'
+    ? researchLabel(['trust_distribution'], 'Fully trust (5/5)')
+    : Object.entries((state.research && state.research.trust_distribution) || {}).find(([k]) => /5\/5|fully/i.test(k))
+      ? metricLabel(Object.entries(state.research.trust_distribution).find(([k]) => /5\/5|fully/i.test(k))[1]) : 'pending';
+  const unsureOwed = researchLabel(['barriers_among_slow', 'counts'], 'dispute_or_unclear_amount');
+  const awkwardEngine = engineThemes.awkward_to_remind ? metricLabel(engineThemes.awkward_to_remind.overall) : 'pending';
+  const noMoneySurvey = researchLabel(['barriers_among_slow', 'counts'], 'no_money_at_that_time');
+  const awkwardSurvey = researchLabel(['barriers_among_slow', 'counts'], 'awkward_to_ask_or_be_asked');
+  return table(['Engine claim', 'Research evidence', 'Verdict'], [
+    [
+      'Top engine themes are finding the split (' + (engineThemes.cant_find_split ? metricLabel(engineThemes.cant_find_split.overall) : 'pending') + ') and seeing dues (' + (engineThemes.no_view_of_dues ? metricLabel(engineThemes.no_view_of_dues.overall) : 'pending') + ')',
+      'Survey trust 5/5: ' + trust5 + '; slow respondents unsure how much was owed: ' + unsureOwed,
+      pill('Challenged', 'draft')
+    ],
+    [
+      'Awkwardness and money timing slow settling (engine awkward_to_remind: ' + awkwardEngine + ')',
+      'Survey barriers among slow: no money at that time ' + noMoneySurvey + '; awkward to ask or be asked ' + awkwardSurvey,
+      pill('Survey-led', 'ok')
+    ]
+  ]);
+}
+
+function renderComparison() {
+  const box = $('comparison-body'); box.replaceChildren();
+  const s = state.research;
+  if (!s || s.status !== 'ok') box.appendChild(pill('Survey not placed yet — survey comparison shows pending', 'pending'));
+  box.appendChild(comparisonTable());
+}
+
+function renderQuestions() {
+  const box = $('questions-body'); box.replaceChildren();
+  const r = state.results, h = (r && r.headline) || {};
+  const themes = {};
+  (r && r.themes || []).forEach((t) => { themes[t.theme_id] = t; });
+  const rows = [
+    ['Why do people add expenses and what do they expect?', 'engine', 'Aggregate export does not publish free text; expectation_text needs manual review (pending).'],
+    ['What happens between adding and settling?', 'research', 'Timeline fast ' + researchLabel(['timeline'], 'fast') + ', slow ' + researchLabel(['timeline'], 'slow') + ', unsure ' + researchLabel(['timeline'], 'unsure') + '.'],
+    ['How do they settle?', 'engine; research', 'Engine settling_outside_app ' + (themes.settling_outside_app ? metricLabel(themes.settling_outside_app.overall) : 'pending') + '; survey outside payment marked yes ' + researchLabel(['outside_payment_marked'], 'yes') + '.'],
+    ['Who pays first or last?', 'engine', 'speaker_role=not_stated ' + metricLabel(h.speaker_role_not_stated) + '.'],
+    ['What do they trust or doubt?', 'research; engine', 'Survey trust distribution: ' + Object.entries((state.research && state.research.trust_distribution) || {}).map(([k, v]) => k + ' ' + metricLabel(v)).join('; ') + '; engine trust_or_clarity ' + (themes.trust_or_clarity ? metricLabel(themes.trust_or_clarity.overall) : 'pending') + '.'],
+    ['What do they say outside the app?', 'research', 'Awkwardness overall: yes ' + researchLabel(['awkward', 'overall'], 'yes') + ', sometimes ' + researchLabel(['awkward', 'overall'], 'sometimes') + ', no ' + researchLabel(['awkward', 'overall'], 'no') + '.'],
+    ['Differences by group?', 'research; engine', 'Survey speed by group size and engine by_group_type breakdowns appear in the tables above.'],
+    ['Unmet needs?', 'engine; research', 'Engine top themes and survey barriers among slow (' + researchLabel(['barriers_among_slow', 'saw_question']) + ' saw the question).']
+  ];
+  box.appendChild(table(['Question', 'Source', 'Answer'], rows));
+}
+
+function renderLimits() {
+  const box = $('limits-body'); box.replaceChildren();
+  const c = state.config;
+  box.appendChild(el('p', pending(c && c.brief_constraints)));
+  box.appendChild(el('ul', [
+    el('li', 'Codebook v2 themes general_praise and settling_outside_app were built and counted on the same 15 new Apple Splitwise rows — not an independent check.'),
+    el('li', 'Two rows (P059, P158) failed strict schema validation and are not included in tagged counts.'),
+    el('li', 'Counts are “at least” because the model may miss secondary themes; small cells are marked n<5 and pooled figures exclude sources with fewer than 8 relevant items.'),
+    el('li', 'Public posts over-represent complainers and miss quiet settlements; app-review sources dominate the sample.'),
+    el('li', 'Draft can_act labels need human review; the golden-set quality evaluation and the survey comparison show pending until those manual inputs are supplied.')
+  ]));
+}
+
+function renderStatic() {
+  $('page-title').textContent = (state.config && state.config.page_title) || 'Discovery Engine';
+  const repo = $('repo-link');
+  if (state.config && state.config.github_repo_url) { repo.href = state.config.github_repo_url; repo.textContent = 'Project repository on GitHub'; }
+  renderNumbers(); renderCollection(); renderThemesMethod(); renderInsights();
+  renderBiases(); renderQuality(); renderComparison(); renderQuestions(); renderLimits();
+}
+
+function drawItems() {
+  const ul = $('item-list'); ul.replaceChildren();
+  state.items.forEach((text, i) => {
+    const li = el('li', `Item ${i + 1} (${text.length}/2000 chars): ${text.slice(0, 90)}${text.length > 90 ? '…' : ''}`);
+    const del = el('button', 'Remove', 'secondary');
+    del.type = 'button';
+    del.onclick = () => { state.items.splice(i, 1); drawItems(); };
+    li.appendChild(del); ul.appendChild(li);
+  });
+  $('run-test').disabled = state.items.length === 0;
+}
+
+async function runTest() {
+  const status = $('test-status'), out = $('test-output');
+  status.textContent = '◌ Running…'; out.textContent = 'Waiting for the server…';
+  try {
+    const resp = await fetch('/api/tag', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: state.items })
+    });
+    const data = await resp.json();
+    if (!resp.ok || !data.ok) {
+      status.textContent = '⚠ ' + (data.message || 'The service is busy right now. Please try again later.');
+      out.textContent = JSON.stringify({ error: data.error || 'busy' }, null, 2);
+      return;
+    }
+    status.textContent = '✓ Done — model: ' + (data.model_used || 'not reported') + '; ' + data.latency_ms + ' ms';
+    out.textContent = JSON.stringify(data.results, null, 2);
+  } catch (_) {
+    status.textContent = '⚠ The service is busy or unavailable right now. Pre-computed sections remain available.';
+    out.textContent = 'No result.';
+  }
+}
+
+function setupTestBox() {
+  $('add-item').onclick = () => {
+    const t = $('item-text').value.trim();
+    if (!t) return;
+    if (state.items.length >= 5) { $('test-status').textContent = '⚠ At most 5 items per request.'; return; }
+    if (t.length > 2000) { $('test-status').textContent = '⚠ Each item must be at most 2000 characters.'; return; }
+    state.items.push(t); $('item-text').value = ''; $('test-status').textContent = ''; drawItems();
+  };
+  $('clear-items').onclick = () => { state.items = []; drawItems(); $('test-status').textContent = ''; outReset(); };
+  $('run-test').onclick = runTest;
+  drawItems();
+}
+function outReset() { $('test-output').textContent = 'Results will appear here.'; }
+
+(async function init() {
+  const [results, research, quality, codebook, config] = await Promise.all([
+    loadJSON('results.json'), loadJSON('research.json'), loadJSON('quality.json'), loadJSON('codebook.json'), loadJSON('config.json')
+  ]);
+  Object.assign(state, { results, research, quality, codebook, config });
+  renderStatic();
+  setupTestBox();
+})();
+</script>
+</body>
+</html>

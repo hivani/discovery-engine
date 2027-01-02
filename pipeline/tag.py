@@ -6,7 +6,7 @@ from typing import Any
 
 import pipeline.llm as _llm
 from pipeline.clean import mask_text
-from pipeline.llm import call_llm_json, load_dotenv
+from pipeline.llm import _cache_path, call_llm_json, load_dotenv
 from pipeline.verify_quotes import verify_item
 
 DEFAULT_SCHEMA_PATH = Path("docs/schema.json")
@@ -102,6 +102,21 @@ def _call_tag_llm(**kwargs):
         _llm._extract_json = original
 
 
+def _cache_only_result(row: dict[str, str], *, codebook: dict, schema: dict, cache_dir: str | Path) -> dict[str, Any]:
+    """Load a previously cached result; make zero API calls."""
+    cache_file = _cache_path(Path(cache_dir), row["id"], "tag_v2")
+    if not cache_file.exists():
+        return {"ok": False, "data": None, "error": "cache miss (--cache-only)", "cached": False, "attempts": 0, "raw": ""}
+    try:
+        cached = json.loads(cache_file.read_text(encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "data": None, "error": f"unreadable cache: {e}", "cached": False, "attempts": 0, "raw": ""}
+    if cached.get("ok") and isinstance(cached.get("data"), dict):
+        cached["cached"] = True
+        return cached
+    return {"ok": False, "data": None, "error": "cached result was not ok", "cached": False, "attempts": 0, "raw": ""}
+
+
 def tag_rows(
     rows: list[dict[str, str]],
     *,
@@ -109,9 +124,11 @@ def tag_rows(
     schema: dict,
     cache_dir: str | Path = "data/cache/tag",
     min_interval_s: float = 1.0,
+    cache_only: bool = False,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     """Tag rows and return (raw_results, verified_results, summary)."""
-    load_dotenv()
+    if not cache_only:
+        load_dotenv()
     known_ids = codebook_theme_ids(codebook)
     raw_results: list[dict[str, Any]] = []
     verified_results: list[dict[str, Any]] = []
@@ -124,20 +141,29 @@ def tag_rows(
     total_themes_kept = 0
     total_dropped_quote = 0
     total_dropped_unknown = 0
+    models_used: list[str] = []
 
+    quota_stopped = False
     for row in rows:
         total += 1
         item_id = row["id"]
         user_prompt = build_user_prompt(row, codebook, schema)
-        llm_result = _call_tag_llm(
-            system_prompt=TAG_SYSTEM_PROMPT,
-            user_prompt=user_prompt,
-            schema=schema,
-            item_id=item_id,
-            prompt_key="tag_v2",
-            cache_dir=cache_dir,
-            min_interval_s=min_interval_s,
-        )
+        if quota_stopped:
+            llm_result = {"ok": False, "data": None, "error": "stopped: quota exhausted", "cached": False, "attempts": 0, "raw": ""}
+        elif cache_only:
+            llm_result = _cache_only_result(row, codebook=codebook, schema=schema, cache_dir=cache_dir)
+        else:
+            llm_result = _call_tag_llm(
+                system_prompt=TAG_SYSTEM_PROMPT,
+                user_prompt=user_prompt,
+                schema=schema,
+                item_id=item_id,
+                prompt_key="tag_v2",
+                cache_dir=cache_dir,
+                min_interval_s=min_interval_s,
+            )
+            if llm_result.get("quota_exhausted"):
+                quota_stopped = True
 
         raw_record: dict[str, Any] = {
             "id": item_id,
@@ -158,6 +184,9 @@ def tag_rows(
 
         if llm_result.get("cached"):
             cached += 1
+        mu = llm_result.get("model_used")
+        if isinstance(mu, str) and mu and mu not in models_used:
+            models_used.append(mu)
 
         if not llm_result["ok"]:
             failed += 1
@@ -183,6 +212,7 @@ def tag_rows(
         "dropped_quote_not_found": total_dropped_quote,
         "dropped_unknown_theme": total_dropped_unknown,
         "drop_rate": round((total_themes_in - total_themes_kept) / total_themes_in, 4) if total_themes_in else 0.0,
+        "models_used": models_used,
     }
     return raw_results, verified_results, summary
 
@@ -205,6 +235,7 @@ def main() -> None:
     parser.add_argument("--cache-dir", default="data/cache/tag", help="Cache directory for LLM responses")
     parser.add_argument("--min-interval", type=float, default=1.0, help="Min seconds between API calls")
     parser.add_argument("--limit", type=int, default=0, help="Optional limit for smoke tests (0 = all)")
+    parser.add_argument("--cache-only", action="store_true", help="Build output from cache only; zero API calls")
     args = parser.parse_args()
 
     rows = read_input_csv(args.input)
@@ -220,6 +251,7 @@ def main() -> None:
         schema=schema,
         cache_dir=args.cache_dir,
         min_interval_s=args.min_interval,
+        cache_only=args.cache_only,
     )
 
     write_jsonl(args.out_raw, raw_results)

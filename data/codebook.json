@@ -1,0 +1,101 @@
+{
+  "version": "2.0",
+  "themes": [
+    {
+      "id": "cant_find_split",
+      "name": "Can't find split",
+      "description": "a split or group is hidden, gone or hard to search",
+      "can_act": "Yes",
+      "can_act_reason": "Making existing splits easier to search or surface uses in-app UI only; no reminders, incentives or payment changes.",
+      "draft_needs_review": true
+    },
+    {
+      "id": "forgot_to_settle",
+      "name": "Forgot to settle",
+      "description": "a pending payment is forgotten or delayed",
+      "can_act": "Partly",
+      "can_act_reason": "We may make dues easier to see when opened, but cannot send automated reminders or nudges to debtors.",
+      "draft_needs_review": true
+    },
+    {
+      "id": "missing_reminder",
+      "name": "Missing reminder",
+      "description": "no reminder or notification about a split or dues",
+      "can_act": "No",
+      "can_act_reason": "Automated reminders or nudges to people who owe money are explicitly out of scope.",
+      "draft_needs_review": true
+    },
+    {
+      "id": "no_view_of_dues",
+      "name": "No view of dues",
+      "description": "cannot see in one place who owes whom",
+      "can_act": "Yes",
+      "can_act_reason": "A clearer single view of who owes whom is a display/aggregation change within the brief.",
+      "draft_needs_review": true
+    },
+    {
+      "id": "awkward_to_remind",
+      "name": "Awkward to remind",
+      "description": "discomfort or social tactics when asking for money",
+      "can_act": "Partly",
+      "can_act_reason": "We can offer neutral, user-posted notes and an agreed settle-by date; the user sends it themselves, with no automated nudges.",
+      "draft_needs_review": true
+    },
+    {
+      "id": "split_creation_problem",
+      "name": "Split creation problem",
+      "description": "trouble creating or editing a split",
+      "can_act": "Yes",
+      "can_act_reason": "Fixing split creation/editing flows is in-app UI work with no payment or UPI changes.",
+      "draft_needs_review": true
+    },
+    {
+      "id": "split_broken",
+      "name": "Split broken",
+      "description": "the split feature fails or has been removed",
+      "can_act": "Partly",
+      "can_act_reason": "We can improve reliability and error messages for split features, but cannot change payments or UPI rails.",
+      "draft_needs_review": true
+    },
+    {
+      "id": "trust_or_clarity",
+      "name": "Trust or clarity",
+      "description": "doubt about amounts, balances or who paid",
+      "can_act": "Yes",
+      "can_act_reason": "Clarifying amounts, who paid and balances is a read/display improvement with no money movement.",
+      "draft_needs_review": true
+    },
+    {
+      "id": "settled_quickly",
+      "name": "Settled quickly",
+      "description": "payment was settled fast, and why",
+      "can_act": "n/a",
+      "can_act_reason": "Descriptive outcome, not an actionable opportunity area.",
+      "draft_needs_review": true
+    },
+    {
+      "id": "no_clear_point",
+      "name": "No clear point",
+      "description": "none of the above",
+      "can_act": "n/a",
+      "can_act_reason": "Catch-all for relevant posts with no specific opportunity.",
+      "draft_needs_review": true
+    },
+    {
+      "id": "general_praise",
+      "name": "General praise",
+      "description": "General praise for the app or its usefulness for splitting, with no mention of paying, settling, balances or reminders.",
+      "can_act": "n/a",
+      "can_act_reason": "Praise for existing utility; no specific opportunity under the constraints.",
+      "draft_needs_review": true
+    },
+    {
+      "id": "settling_outside_app",
+      "name": "Settling outside app",
+      "description": "Mentions paying or settling outside the app (cash, UPI, WhatsApp, in person) and/or manually confirming or recording that payment in the app.",
+      "can_act": "Partly",
+      "can_act_reason": "We can let users record a settlement they made elsewhere, without changing payments, UPI or nudging anyone.",
+      "draft_needs_review": true
+    }
+  ]
+}

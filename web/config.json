@@ -1,0 +1,27 @@
+{
+  "page_title": "Discovery Engine — shared expenses in Google Pay",
+  "project_label": "Shared Expenses Discovery Engine",
+  "github_repo_url": "https://github.com/example/shared-expense-discovery",
+  "github_repo_note": "Placeholder link: replace with your repository URL.",
+  "collection_routes": [
+    {
+      "source": "Google Play",
+      "route": "Public app-review collection for Google Pay (India); see local collector scripts."
+    },
+    {
+      "source": "Apple App Store",
+      "route": "Apple's public iTunes customer-review RSS feed (India storefront) for Splitwise, used as behavioural evidence for splitting expenses."
+    },
+    {
+      "source": "Reddit",
+      "route": "Manual copy of public threads from Indian personal-finance, flatmate, travel and campus communities into a CSV."
+    },
+    {
+      "source": "YouTube",
+      "route": "Official YouTube Data API v3 (free key) on public comments about trips, flatmates and splitting expenses."
+    }
+  ],
+  "collection_notes": "Edit this file to describe your exact search phrases, date windows and collection routes. No logged-in pages or app scraping were used.",
+  "brief_constraints": "No automated reminders or nudges to people who owe money. No monetary incentives, rewards or gamification. No changes to payments or UPI. The MVP must not move money, hold payment credentials or contact anyone on a user's behalf.",
+  "business_metric": "Percent of shared expenses fully settled within 7 days of being added."
+}

@@ -1,0 +1,32 @@
+{
+  "description": "Shared masking and quote-check cases run identically in Python and Node.",
+  "masking": [
+    {"id": "m01", "label": "10 digit Indian mobile", "input": "Call 9876543210 please", "expected": "Call [PHONE] please"},
+    {"id": "m02", "label": "+91 with space", "input": "Reach me at +91 98765 43210", "expected": "Reach me at [PHONE]"},
+    {"id": "m03", "label": "leading zero mobile", "input": "number 09876543210 ok", "expected": "number [PHONE] ok"},
+    {"id": "m04", "label": "bare 10 digits", "input": "9876543210", "expected": "[PHONE]"},
+    {"id": "m05", "label": "hyphen separated mobile", "input": "pay to 98765-43210 today", "expected": "pay to [PHONE] today"},
+    {"id": "m06", "label": "email address", "input": "mail me at ramesh.kumar@example.com", "expected": "mail me at [EMAIL]"},
+    {"id": "m07", "label": "UPI handle", "input": "send to ramesh@oksbi", "expected": "send to [UPI]"},
+    {"id": "m08", "label": "phone based UPI id", "input": "send to 9876543210@ybl", "expected": "send to [UPI]"},
+    {"id": "m09", "label": "dotted UPI handle", "input": "transfer to ramesh.s@paytm", "expected": "transfer to [UPI]"},
+    {"id": "m10", "label": "multiple PII types", "input": "9876543210, ramesh@example.com, ramesh@oksbi", "expected": "[PHONE], [EMAIL], [UPI]"},
+    {"id": "m11", "label": "ordinary amount untouched", "input": "We paid 3200 for dinner", "expected": "We paid 3200 for dinner"},
+    {"id": "m12", "label": "long number untouched", "input": "order 123456789012", "expected": "order 123456789012"},
+    {"id": "m13", "label": "UPI before phone masking", "input": "send 9876543210@oksbi or 9876543210", "expected": "send [UPI] or [PHONE]"},
+    {"id": "m14", "label": "plus 91 no space", "input": "+919876543210", "expected": "[PHONE]"}
+  ],
+  "quotes": [
+    {"id": "q01", "label": "exact match", "text": "We split the bill on the trip.", "quote": "split the bill", "expected": true},
+    {"id": "q02", "label": "extra whitespace in text", "text": "We   split   the    bill.", "quote": "we split the bill", "expected": true},
+    {"id": "q03", "label": "curly quotes around quoted words", "text": "He said \u2018split the bill\u2019", "quote": "'split the bill'", "expected": true},
+    {"id": "q04", "label": "double vs single quotes", "text": "She wrote \"settled fast\"", "quote": "'settled fast'", "expected": true},
+    {"id": "q05", "label": "case difference", "text": "PAID FOR EVERYONE", "quote": "paid for everyone", "expected": true},
+    {"id": "q06", "label": "invented quote", "text": "We split the bill on the trip.", "quote": "the app never sends reminders", "expected": false},
+    {"id": "q07", "label": "partly invented quote", "text": "We split the bill", "quote": "We split the bill in GPay", "expected": false},
+    {"id": "q08", "label": "empty quote", "text": "We split the bill", "quote": "   ", "expected": false},
+    {"id": "q09", "label": "Hinglish exact", "text": "trip mein bill split kiya", "quote": "bill split kiya", "expected": true},
+    {"id": "q10", "label": "currency symbol", "text": "Paid \u20b33200 for tickets", "quote": "\u20b33200 for tickets", "expected": true},
+    {"id": "q11", "label": "newline whitespace", "text": "We split\nthe bill", "quote": "split the bill", "expected": true}
+  ]
+}

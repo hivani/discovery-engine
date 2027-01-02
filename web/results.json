@@ -1,0 +1,2378 @@
+{
+  "meta": {
+    "inputs": {
+      "tagged_verified": "tagged_verified_v2.jsonl",
+      "codebook": "codebook.json",
+      "corrections": "corrections.csv"
+    },
+    "note": "Counts are 'at least' because the model may miss themes; quote-verified themes only. 'AI only' uses the tagged file as-is; 'after human corrections' applies corrections on top (file not modified). Pooled equal-weight uses only sources with >=8 relevant items; others listed as excluded (too few). Percentages suppressed as n<5 for cells with denominator < 5. Aggregates only: no raw text, URLs or personal data."
+  },
+  "headline": {
+    "group_type_unspecified": {
+      "count": 80,
+      "denom": 87,
+      "percent": 91.95,
+      "suppressed": false,
+      "label": "at least 80/87 (91.95%)"
+    },
+    "speaker_role_not_stated": {
+      "count": 80,
+      "denom": 87,
+      "percent": 91.95,
+      "suppressed": false,
+      "label": "at least 80/87 (91.95%)"
+    },
+    "items_total": 96,
+    "tagged_ok": 94,
+    "relevant": 87,
+    "dropped_quotes": 0,
+    "rows_corrected": 0,
+    "tagging_complete": false,
+    "codebook_version": "2.0",
+    "model_id": "qwen/qwen3.8-27b"
+  },
+  "funnel": {
+    "collected": {
+      "status": "ok",
+      "overall": 298,
+      "per_source": {
+        "Apple App Store": 100,
+        "Google Play": 180,
+        "Reddit": 13,
+        "YouTube": 5
+      },
+      "files": [
+        "combined.csv",
+        "apple_splitwise.csv"
+      ],
+      "missing_files": []
+    },
+    "after_dedupe": {
+      "status": "ok",
+      "overall": 277,
+      "per_source": {
+        "Apple App Store": 100,
+        "Google Play": 159,
+        "Reddit": 13,
+        "YouTube": 5
+      },
+      "files": [
+        "combined_clean.csv",
+        "apple_splitwise_clean.csv"
+      ],
+      "missing_files": []
+    },
+    "relevant": {
+      "status": "ok",
+      "overall": 95,
+      "per_source": {
+        "Apple App Store": 15,
+        "Google Play": 71,
+        "Reddit": 8,
+        "YouTube": 1
+      },
+      "files": [
+        "relevant_final.csv",
+        "relevant_new.csv"
+      ],
+      "missing_files": []
+    },
+    "tagged_relevant": {
+      "status": "ok",
+      "overall": 87,
+      "per_source": {
+        "Apple App Store": 16,
+        "Google Play": 62,
+        "Reddit": 8,
+        "YouTube": 1
+      }
+    }
+  },
+  "totals": {
+    "items_total": 96,
+    "items_tagged_ok": 94,
+    "items_tag_failed": 2,
+    "relevant_items": 87,
+    "dropped_quotes": 0,
+    "items_per_source_all": {
+      "Apple App Store": 16,
+      "Google Play": 71,
+      "Reddit": 8,
+      "YouTube": 1
+    },
+    "relevant_items_per_source": {
+      "Apple App Store": 16,
+      "Google Play": 62,
+      "Reddit": 8,
+      "YouTube": 1
+    },
+    "headline": {
+      "group_type_unspecified": {
+        "count": 80,
+        "denom": 87,
+        "percent": 91.95,
+        "suppressed": false,
+        "label": "at least 80/87 (91.95%)"
+      },
+      "speaker_role_not_stated": {
+        "count": 80,
+        "denom": 87,
+        "percent": 91.95,
+        "suppressed": false,
+        "label": "at least 80/87 (91.95%)"
+      }
+    },
+    "tone_shares": {
+      "overall": {
+        "complaint": {
+          "count": 42,
+          "denom": 87,
+          "percent": 48.28,
+          "suppressed": false,
+          "label": "at least 42/87 (48.28%)"
+        },
+        "neutral": {
+          "count": 28,
+          "denom": 87,
+          "percent": 32.18,
+          "suppressed": false,
+          "label": "at least 28/87 (32.18%)"
+        },
+        "praise": {
+          "count": 17,
+          "denom": 87,
+          "percent": 19.54,
+          "suppressed": false,
+          "label": "at least 17/87 (19.54%)"
+        }
+      },
+      "by_source": {
+        "Apple App Store": {
+          "complaint": {
+            "count": 3,
+            "denom": 16,
+            "percent": 18.75,
+            "suppressed": false,
+            "label": "at least 3/16 (18.75%)"
+          },
+          "neutral": {
+            "count": 0,
+            "denom": 16,
+            "percent": 0.0,
+            "suppressed": false,
+            "label": "at least 0/16 (0.0%)"
+          },
+          "praise": {
+            "count": 13,
+            "denom": 16,
+            "percent": 81.25,
+            "suppressed": false,
+            "label": "at least 13/16 (81.25%)"
+          }
+        },
+        "Google Play": {
+          "complaint": {
+            "count": 37,
+            "denom": 62,
+            "percent": 59.68,
+            "suppressed": false,
+            "label": "at least 37/62 (59.68%)"
+          },
+          "neutral": {
+            "count": 21,
+            "denom": 62,
+            "percent": 33.87,
+            "suppressed": false,
+            "label": "at least 21/62 (33.87%)"
+          },
+          "praise": {
+            "count": 4,
+            "denom": 62,
+            "percent": 6.45,
+            "suppressed": false,
+            "label": "at least 4/62 (6.45%)"
+          }
+        },
+        "Reddit": {
+          "complaint": {
+            "count": 2,
+            "denom": 8,
+            "percent": 25.0,
+            "suppressed": false,
+            "label": "at least 2/8 (25.0%)"
+          },
+          "neutral": {
+            "count": 6,
+            "denom": 8,
+            "percent": 75.0,
+            "suppressed": false,
+            "label": "at least 6/8 (75.0%)"
+          },
+          "praise": {
+            "count": 0,
+            "denom": 8,
+            "percent": 0.0,
+            "suppressed": false,
+            "label": "at least 0/8 (0.0%)"
+          }
+        },
+        "YouTube": {
+          "complaint": {
+            "count": 0,
+            "denom": 1,
+            "percent": null,
+            "suppressed": true,
+            "label": "n<5 (0/1)"
+          },
+          "neutral": {
+            "count": 1,
+            "denom": 1,
+            "percent": null,
+            "suppressed": true,
+            "label": "n<5 (1/1)"
+          },
+          "praise": {
+            "count": 0,
+            "denom": 1,
+            "percent": null,
+            "suppressed": true,
+            "label": "n<5 (0/1)"
+          }
+        }
+      }
+    },
+    "rows_corrected": 0
+  },
+  "tone_shares": {
+    "overall": {
+      "complaint": {
+        "count": 42,
+        "denom": 87,
+        "percent": 48.28,
+        "suppressed": false,
+        "label": "at least 42/87 (48.28%)"
+      },
+      "neutral": {
+        "count": 28,
+        "denom": 87,
+        "percent": 32.18,
+        "suppressed": false,
+        "label": "at least 28/87 (32.18%)"
+      },
+      "praise": {
+        "count": 17,
+        "denom": 87,
+        "percent": 19.54,
+        "suppressed": false,
+        "label": "at least 17/87 (19.54%)"
+      }
+    },
+    "by_source": {
+      "Apple App Store": {
+        "complaint": {
+          "count": 3,
+          "denom": 16,
+          "percent": 18.75,
+          "suppressed": false,
+          "label": "at least 3/16 (18.75%)"
+        },
+        "neutral": {
+          "count": 0,
+          "denom": 16,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/16 (0.0%)"
+        },
+        "praise": {
+          "count": 13,
+          "denom": 16,
+          "percent": 81.25,
+          "suppressed": false,
+          "label": "at least 13/16 (81.25%)"
+        }
+      },
+      "Google Play": {
+        "complaint": {
+          "count": 37,
+          "denom": 62,
+          "percent": 59.68,
+          "suppressed": false,
+          "label": "at least 37/62 (59.68%)"
+        },
+        "neutral": {
+          "count": 21,
+          "denom": 62,
+          "percent": 33.87,
+          "suppressed": false,
+          "label": "at least 21/62 (33.87%)"
+        },
+        "praise": {
+          "count": 4,
+          "denom": 62,
+          "percent": 6.45,
+          "suppressed": false,
+          "label": "at least 4/62 (6.45%)"
+        }
+      },
+      "Reddit": {
+        "complaint": {
+          "count": 2,
+          "denom": 8,
+          "percent": 25.0,
+          "suppressed": false,
+          "label": "at least 2/8 (25.0%)"
+        },
+        "neutral": {
+          "count": 6,
+          "denom": 8,
+          "percent": 75.0,
+          "suppressed": false,
+          "label": "at least 6/8 (75.0%)"
+        },
+        "praise": {
+          "count": 0,
+          "denom": 8,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/8 (0.0%)"
+        }
+      },
+      "YouTube": {
+        "complaint": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "neutral": {
+          "count": 1,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (1/1)"
+        },
+        "praise": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        }
+      }
+    }
+  },
+  "corrections": {
+    "corrections_rows": 0,
+    "corrections_applied": 0,
+    "rows_corrected": 0,
+    "corrected_ids": [],
+    "warnings": []
+  },
+  "themes": [
+    {
+      "theme_id": "cant_find_split",
+      "name": "Can't find split",
+      "description": "a split or group is hidden, gone or hard to search",
+      "overall": {
+        "count": 34,
+        "denom": 87,
+        "percent": 39.08,
+        "suppressed": false,
+        "label": "at least 34/87 (39.08%)"
+      },
+      "by_source": {
+        "Apple App Store": {
+          "count": 0,
+          "denom": 16,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/16 (0.0%)"
+        },
+        "Google Play": {
+          "count": 34,
+          "denom": 62,
+          "percent": 54.84,
+          "suppressed": false,
+          "label": "at least 34/62 (54.84%)"
+        },
+        "Reddit": {
+          "count": 0,
+          "denom": 8,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/8 (0.0%)"
+        },
+        "YouTube": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        }
+      },
+      "by_tone": {
+        "complaint": {
+          "count": 25,
+          "denom": 42,
+          "percent": 59.52,
+          "suppressed": false,
+          "label": "at least 25/42 (59.52%)"
+        },
+        "neutral": {
+          "count": 9,
+          "denom": 28,
+          "percent": 32.14,
+          "suppressed": false,
+          "label": "at least 9/28 (32.14%)"
+        },
+        "praise": {
+          "count": 0,
+          "denom": 17,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/17 (0.0%)"
+        }
+      },
+      "by_group_type": {
+        "colleagues": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "family": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "trip_friends": {
+          "count": 0,
+          "denom": 5,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/5 (0.0%)"
+        },
+        "unspecified": {
+          "count": 34,
+          "denom": 80,
+          "percent": 42.5,
+          "suppressed": false,
+          "label": "at least 34/80 (42.5%)"
+        }
+      },
+      "by_speaker_role": {
+        "creator_payer": {
+          "count": 0,
+          "denom": 5,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/5 (0.0%)"
+        },
+        "debtor": {
+          "count": 0,
+          "denom": 2,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/2)"
+        },
+        "not_stated": {
+          "count": 34,
+          "denom": 80,
+          "percent": 42.5,
+          "suppressed": false,
+          "label": "at least 34/80 (42.5%)"
+        }
+      },
+      "pooled_equal_weight_per_source": {
+        "percent": 18.28,
+        "label": "at least 18.28% (pooled, equal weight per source; sources with >=8 relevant items); excluded: too few: YouTube (1)",
+        "included_sources": [
+          "Apple App Store",
+          "Google Play",
+          "Reddit"
+        ],
+        "excluded_sources": [
+          "YouTube"
+        ],
+        "components": {
+          "Apple App Store": {
+            "count": 0,
+            "denom": 16,
+            "percent": 0.0
+          },
+          "Google Play": {
+            "count": 34,
+            "denom": 62,
+            "percent": 54.84
+          },
+          "Reddit": {
+            "count": 0,
+            "denom": 8,
+            "percent": 0.0
+          },
+          "YouTube": {
+            "count": 0,
+            "denom": 1,
+            "percent": 0.0,
+            "excluded": "too few"
+          }
+        }
+      },
+      "ai_only": {
+        "count": 34,
+        "denom": 87,
+        "percent": 39.08,
+        "suppressed": false,
+        "label": "at least 34/87 (39.08%)"
+      },
+      "after_human_corrections": {
+        "count": 34,
+        "denom": 87,
+        "percent": 39.08,
+        "suppressed": false,
+        "label": "at least 34/87 (39.08%)"
+      }
+    },
+    {
+      "theme_id": "forgot_to_settle",
+      "name": "Forgot to settle",
+      "description": "a pending payment is forgotten or delayed",
+      "overall": {
+        "count": 6,
+        "denom": 87,
+        "percent": 6.9,
+        "suppressed": false,
+        "label": "at least 6/87 (6.9%)"
+      },
+      "by_source": {
+        "Apple App Store": {
+          "count": 0,
+          "denom": 16,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/16 (0.0%)"
+        },
+        "Google Play": {
+          "count": 4,
+          "denom": 62,
+          "percent": 6.45,
+          "suppressed": false,
+          "label": "at least 4/62 (6.45%)"
+        },
+        "Reddit": {
+          "count": 2,
+          "denom": 8,
+          "percent": 25.0,
+          "suppressed": false,
+          "label": "at least 2/8 (25.0%)"
+        },
+        "YouTube": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        }
+      },
+      "by_tone": {
+        "complaint": {
+          "count": 2,
+          "denom": 42,
+          "percent": 4.76,
+          "suppressed": false,
+          "label": "at least 2/42 (4.76%)"
+        },
+        "neutral": {
+          "count": 4,
+          "denom": 28,
+          "percent": 14.29,
+          "suppressed": false,
+          "label": "at least 4/28 (14.29%)"
+        },
+        "praise": {
+          "count": 0,
+          "denom": 17,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/17 (0.0%)"
+        }
+      },
+      "by_group_type": {
+        "colleagues": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "family": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "trip_friends": {
+          "count": 1,
+          "denom": 5,
+          "percent": 20.0,
+          "suppressed": false,
+          "label": "at least 1/5 (20.0%)"
+        },
+        "unspecified": {
+          "count": 5,
+          "denom": 80,
+          "percent": 6.25,
+          "suppressed": false,
+          "label": "at least 5/80 (6.25%)"
+        }
+      },
+      "by_speaker_role": {
+        "creator_payer": {
+          "count": 1,
+          "denom": 5,
+          "percent": 20.0,
+          "suppressed": false,
+          "label": "at least 1/5 (20.0%)"
+        },
+        "debtor": {
+          "count": 1,
+          "denom": 2,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (1/2)"
+        },
+        "not_stated": {
+          "count": 4,
+          "denom": 80,
+          "percent": 5.0,
+          "suppressed": false,
+          "label": "at least 4/80 (5.0%)"
+        }
+      },
+      "pooled_equal_weight_per_source": {
+        "percent": 10.48,
+        "label": "at least 10.48% (pooled, equal weight per source; sources with >=8 relevant items); excluded: too few: YouTube (1)",
+        "included_sources": [
+          "Apple App Store",
+          "Google Play",
+          "Reddit"
+        ],
+        "excluded_sources": [
+          "YouTube"
+        ],
+        "components": {
+          "Apple App Store": {
+            "count": 0,
+            "denom": 16,
+            "percent": 0.0
+          },
+          "Google Play": {
+            "count": 4,
+            "denom": 62,
+            "percent": 6.45
+          },
+          "Reddit": {
+            "count": 2,
+            "denom": 8,
+            "percent": 25.0
+          },
+          "YouTube": {
+            "count": 0,
+            "denom": 1,
+            "percent": 0.0,
+            "excluded": "too few"
+          }
+        }
+      },
+      "ai_only": {
+        "count": 6,
+        "denom": 87,
+        "percent": 6.9,
+        "suppressed": false,
+        "label": "at least 6/87 (6.9%)"
+      },
+      "after_human_corrections": {
+        "count": 6,
+        "denom": 87,
+        "percent": 6.9,
+        "suppressed": false,
+        "label": "at least 6/87 (6.9%)"
+      }
+    },
+    {
+      "theme_id": "missing_reminder",
+      "name": "Missing reminder",
+      "description": "no reminder or notification about a split or dues",
+      "overall": {
+        "count": 5,
+        "denom": 87,
+        "percent": 5.75,
+        "suppressed": false,
+        "label": "at least 5/87 (5.75%)"
+      },
+      "by_source": {
+        "Apple App Store": {
+          "count": 0,
+          "denom": 16,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/16 (0.0%)"
+        },
+        "Google Play": {
+          "count": 4,
+          "denom": 62,
+          "percent": 6.45,
+          "suppressed": false,
+          "label": "at least 4/62 (6.45%)"
+        },
+        "Reddit": {
+          "count": 1,
+          "denom": 8,
+          "percent": 12.5,
+          "suppressed": false,
+          "label": "at least 1/8 (12.5%)"
+        },
+        "YouTube": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        }
+      },
+      "by_tone": {
+        "complaint": {
+          "count": 3,
+          "denom": 42,
+          "percent": 7.14,
+          "suppressed": false,
+          "label": "at least 3/42 (7.14%)"
+        },
+        "neutral": {
+          "count": 1,
+          "denom": 28,
+          "percent": 3.57,
+          "suppressed": false,
+          "label": "at least 1/28 (3.57%)"
+        },
+        "praise": {
+          "count": 1,
+          "denom": 17,
+          "percent": 5.88,
+          "suppressed": false,
+          "label": "at least 1/17 (5.88%)"
+        }
+      },
+      "by_group_type": {
+        "colleagues": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "family": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "trip_friends": {
+          "count": 1,
+          "denom": 5,
+          "percent": 20.0,
+          "suppressed": false,
+          "label": "at least 1/5 (20.0%)"
+        },
+        "unspecified": {
+          "count": 4,
+          "denom": 80,
+          "percent": 5.0,
+          "suppressed": false,
+          "label": "at least 4/80 (5.0%)"
+        }
+      },
+      "by_speaker_role": {
+        "creator_payer": {
+          "count": 1,
+          "denom": 5,
+          "percent": 20.0,
+          "suppressed": false,
+          "label": "at least 1/5 (20.0%)"
+        },
+        "debtor": {
+          "count": 0,
+          "denom": 2,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/2)"
+        },
+        "not_stated": {
+          "count": 4,
+          "denom": 80,
+          "percent": 5.0,
+          "suppressed": false,
+          "label": "at least 4/80 (5.0%)"
+        }
+      },
+      "pooled_equal_weight_per_source": {
+        "percent": 6.32,
+        "label": "at least 6.32% (pooled, equal weight per source; sources with >=8 relevant items); excluded: too few: YouTube (1)",
+        "included_sources": [
+          "Apple App Store",
+          "Google Play",
+          "Reddit"
+        ],
+        "excluded_sources": [
+          "YouTube"
+        ],
+        "components": {
+          "Apple App Store": {
+            "count": 0,
+            "denom": 16,
+            "percent": 0.0
+          },
+          "Google Play": {
+            "count": 4,
+            "denom": 62,
+            "percent": 6.45
+          },
+          "Reddit": {
+            "count": 1,
+            "denom": 8,
+            "percent": 12.5
+          },
+          "YouTube": {
+            "count": 0,
+            "denom": 1,
+            "percent": 0.0,
+            "excluded": "too few"
+          }
+        }
+      },
+      "ai_only": {
+        "count": 5,
+        "denom": 87,
+        "percent": 5.75,
+        "suppressed": false,
+        "label": "at least 5/87 (5.75%)"
+      },
+      "after_human_corrections": {
+        "count": 5,
+        "denom": 87,
+        "percent": 5.75,
+        "suppressed": false,
+        "label": "at least 5/87 (5.75%)"
+      }
+    },
+    {
+      "theme_id": "no_view_of_dues",
+      "name": "No view of dues",
+      "description": "cannot see in one place who owes whom",
+      "overall": {
+        "count": 22,
+        "denom": 87,
+        "percent": 25.29,
+        "suppressed": false,
+        "label": "at least 22/87 (25.29%)"
+      },
+      "by_source": {
+        "Apple App Store": {
+          "count": 1,
+          "denom": 16,
+          "percent": 6.25,
+          "suppressed": false,
+          "label": "at least 1/16 (6.25%)"
+        },
+        "Google Play": {
+          "count": 21,
+          "denom": 62,
+          "percent": 33.87,
+          "suppressed": false,
+          "label": "at least 21/62 (33.87%)"
+        },
+        "Reddit": {
+          "count": 0,
+          "denom": 8,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/8 (0.0%)"
+        },
+        "YouTube": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        }
+      },
+      "by_tone": {
+        "complaint": {
+          "count": 9,
+          "denom": 42,
+          "percent": 21.43,
+          "suppressed": false,
+          "label": "at least 9/42 (21.43%)"
+        },
+        "neutral": {
+          "count": 13,
+          "denom": 28,
+          "percent": 46.43,
+          "suppressed": false,
+          "label": "at least 13/28 (46.43%)"
+        },
+        "praise": {
+          "count": 0,
+          "denom": 17,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/17 (0.0%)"
+        }
+      },
+      "by_group_type": {
+        "colleagues": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "family": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "trip_friends": {
+          "count": 0,
+          "denom": 5,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/5 (0.0%)"
+        },
+        "unspecified": {
+          "count": 22,
+          "denom": 80,
+          "percent": 27.5,
+          "suppressed": false,
+          "label": "at least 22/80 (27.5%)"
+        }
+      },
+      "by_speaker_role": {
+        "creator_payer": {
+          "count": 1,
+          "denom": 5,
+          "percent": 20.0,
+          "suppressed": false,
+          "label": "at least 1/5 (20.0%)"
+        },
+        "debtor": {
+          "count": 0,
+          "denom": 2,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/2)"
+        },
+        "not_stated": {
+          "count": 21,
+          "denom": 80,
+          "percent": 26.25,
+          "suppressed": false,
+          "label": "at least 21/80 (26.25%)"
+        }
+      },
+      "pooled_equal_weight_per_source": {
+        "percent": 13.37,
+        "label": "at least 13.37% (pooled, equal weight per source; sources with >=8 relevant items); excluded: too few: YouTube (1)",
+        "included_sources": [
+          "Apple App Store",
+          "Google Play",
+          "Reddit"
+        ],
+        "excluded_sources": [
+          "YouTube"
+        ],
+        "components": {
+          "Apple App Store": {
+            "count": 1,
+            "denom": 16,
+            "percent": 6.25
+          },
+          "Google Play": {
+            "count": 21,
+            "denom": 62,
+            "percent": 33.87
+          },
+          "Reddit": {
+            "count": 0,
+            "denom": 8,
+            "percent": 0.0
+          },
+          "YouTube": {
+            "count": 0,
+            "denom": 1,
+            "percent": 0.0,
+            "excluded": "too few"
+          }
+        }
+      },
+      "ai_only": {
+        "count": 22,
+        "denom": 87,
+        "percent": 25.29,
+        "suppressed": false,
+        "label": "at least 22/87 (25.29%)"
+      },
+      "after_human_corrections": {
+        "count": 22,
+        "denom": 87,
+        "percent": 25.29,
+        "suppressed": false,
+        "label": "at least 22/87 (25.29%)"
+      }
+    },
+    {
+      "theme_id": "awkward_to_remind",
+      "name": "Awkward to remind",
+      "description": "discomfort or social tactics when asking for money",
+      "overall": {
+        "count": 6,
+        "denom": 87,
+        "percent": 6.9,
+        "suppressed": false,
+        "label": "at least 6/87 (6.9%)"
+      },
+      "by_source": {
+        "Apple App Store": {
+          "count": 0,
+          "denom": 16,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/16 (0.0%)"
+        },
+        "Google Play": {
+          "count": 0,
+          "denom": 62,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/62 (0.0%)"
+        },
+        "Reddit": {
+          "count": 6,
+          "denom": 8,
+          "percent": 75.0,
+          "suppressed": false,
+          "label": "at least 6/8 (75.0%)"
+        },
+        "YouTube": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        }
+      },
+      "by_tone": {
+        "complaint": {
+          "count": 2,
+          "denom": 42,
+          "percent": 4.76,
+          "suppressed": false,
+          "label": "at least 2/42 (4.76%)"
+        },
+        "neutral": {
+          "count": 4,
+          "denom": 28,
+          "percent": 14.29,
+          "suppressed": false,
+          "label": "at least 4/28 (14.29%)"
+        },
+        "praise": {
+          "count": 0,
+          "denom": 17,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/17 (0.0%)"
+        }
+      },
+      "by_group_type": {
+        "colleagues": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "family": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "trip_friends": {
+          "count": 1,
+          "denom": 5,
+          "percent": 20.0,
+          "suppressed": false,
+          "label": "at least 1/5 (20.0%)"
+        },
+        "unspecified": {
+          "count": 5,
+          "denom": 80,
+          "percent": 6.25,
+          "suppressed": false,
+          "label": "at least 5/80 (6.25%)"
+        }
+      },
+      "by_speaker_role": {
+        "creator_payer": {
+          "count": 1,
+          "denom": 5,
+          "percent": 20.0,
+          "suppressed": false,
+          "label": "at least 1/5 (20.0%)"
+        },
+        "debtor": {
+          "count": 2,
+          "denom": 2,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (2/2)"
+        },
+        "not_stated": {
+          "count": 3,
+          "denom": 80,
+          "percent": 3.75,
+          "suppressed": false,
+          "label": "at least 3/80 (3.75%)"
+        }
+      },
+      "pooled_equal_weight_per_source": {
+        "percent": 25.0,
+        "label": "at least 25.0% (pooled, equal weight per source; sources with >=8 relevant items); excluded: too few: YouTube (1)",
+        "included_sources": [
+          "Apple App Store",
+          "Google Play",
+          "Reddit"
+        ],
+        "excluded_sources": [
+          "YouTube"
+        ],
+        "components": {
+          "Apple App Store": {
+            "count": 0,
+            "denom": 16,
+            "percent": 0.0
+          },
+          "Google Play": {
+            "count": 0,
+            "denom": 62,
+            "percent": 0.0
+          },
+          "Reddit": {
+            "count": 6,
+            "denom": 8,
+            "percent": 75.0
+          },
+          "YouTube": {
+            "count": 0,
+            "denom": 1,
+            "percent": 0.0,
+            "excluded": "too few"
+          }
+        }
+      },
+      "ai_only": {
+        "count": 6,
+        "denom": 87,
+        "percent": 6.9,
+        "suppressed": false,
+        "label": "at least 6/87 (6.9%)"
+      },
+      "after_human_corrections": {
+        "count": 6,
+        "denom": 87,
+        "percent": 6.9,
+        "suppressed": false,
+        "label": "at least 6/87 (6.9%)"
+      }
+    },
+    {
+      "theme_id": "split_creation_problem",
+      "name": "Split creation problem",
+      "description": "trouble creating or editing a split",
+      "overall": {
+        "count": 7,
+        "denom": 87,
+        "percent": 8.05,
+        "suppressed": false,
+        "label": "at least 7/87 (8.05%)"
+      },
+      "by_source": {
+        "Apple App Store": {
+          "count": 1,
+          "denom": 16,
+          "percent": 6.25,
+          "suppressed": false,
+          "label": "at least 1/16 (6.25%)"
+        },
+        "Google Play": {
+          "count": 5,
+          "denom": 62,
+          "percent": 8.06,
+          "suppressed": false,
+          "label": "at least 5/62 (8.06%)"
+        },
+        "Reddit": {
+          "count": 0,
+          "denom": 8,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/8 (0.0%)"
+        },
+        "YouTube": {
+          "count": 1,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (1/1)"
+        }
+      },
+      "by_tone": {
+        "complaint": {
+          "count": 3,
+          "denom": 42,
+          "percent": 7.14,
+          "suppressed": false,
+          "label": "at least 3/42 (7.14%)"
+        },
+        "neutral": {
+          "count": 4,
+          "denom": 28,
+          "percent": 14.29,
+          "suppressed": false,
+          "label": "at least 4/28 (14.29%)"
+        },
+        "praise": {
+          "count": 0,
+          "denom": 17,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/17 (0.0%)"
+        }
+      },
+      "by_group_type": {
+        "colleagues": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "family": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "trip_friends": {
+          "count": 1,
+          "denom": 5,
+          "percent": 20.0,
+          "suppressed": false,
+          "label": "at least 1/5 (20.0%)"
+        },
+        "unspecified": {
+          "count": 6,
+          "denom": 80,
+          "percent": 7.5,
+          "suppressed": false,
+          "label": "at least 6/80 (7.5%)"
+        }
+      },
+      "by_speaker_role": {
+        "creator_payer": {
+          "count": 1,
+          "denom": 5,
+          "percent": 20.0,
+          "suppressed": false,
+          "label": "at least 1/5 (20.0%)"
+        },
+        "debtor": {
+          "count": 0,
+          "denom": 2,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/2)"
+        },
+        "not_stated": {
+          "count": 6,
+          "denom": 80,
+          "percent": 7.5,
+          "suppressed": false,
+          "label": "at least 6/80 (7.5%)"
+        }
+      },
+      "pooled_equal_weight_per_source": {
+        "percent": 4.77,
+        "label": "at least 4.77% (pooled, equal weight per source; sources with >=8 relevant items); excluded: too few: YouTube (1)",
+        "included_sources": [
+          "Apple App Store",
+          "Google Play",
+          "Reddit"
+        ],
+        "excluded_sources": [
+          "YouTube"
+        ],
+        "components": {
+          "Apple App Store": {
+            "count": 1,
+            "denom": 16,
+            "percent": 6.25
+          },
+          "Google Play": {
+            "count": 5,
+            "denom": 62,
+            "percent": 8.06
+          },
+          "Reddit": {
+            "count": 0,
+            "denom": 8,
+            "percent": 0.0
+          },
+          "YouTube": {
+            "count": 1,
+            "denom": 1,
+            "percent": 100.0,
+            "excluded": "too few"
+          }
+        }
+      },
+      "ai_only": {
+        "count": 7,
+        "denom": 87,
+        "percent": 8.05,
+        "suppressed": false,
+        "label": "at least 7/87 (8.05%)"
+      },
+      "after_human_corrections": {
+        "count": 7,
+        "denom": 87,
+        "percent": 8.05,
+        "suppressed": false,
+        "label": "at least 7/87 (8.05%)"
+      }
+    },
+    {
+      "theme_id": "split_broken",
+      "name": "Split broken",
+      "description": "the split feature fails or has been removed",
+      "overall": {
+        "count": 7,
+        "denom": 87,
+        "percent": 8.05,
+        "suppressed": false,
+        "label": "at least 7/87 (8.05%)"
+      },
+      "by_source": {
+        "Apple App Store": {
+          "count": 1,
+          "denom": 16,
+          "percent": 6.25,
+          "suppressed": false,
+          "label": "at least 1/16 (6.25%)"
+        },
+        "Google Play": {
+          "count": 6,
+          "denom": 62,
+          "percent": 9.68,
+          "suppressed": false,
+          "label": "at least 6/62 (9.68%)"
+        },
+        "Reddit": {
+          "count": 0,
+          "denom": 8,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/8 (0.0%)"
+        },
+        "YouTube": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        }
+      },
+      "by_tone": {
+        "complaint": {
+          "count": 7,
+          "denom": 42,
+          "percent": 16.67,
+          "suppressed": false,
+          "label": "at least 7/42 (16.67%)"
+        },
+        "neutral": {
+          "count": 0,
+          "denom": 28,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/28 (0.0%)"
+        },
+        "praise": {
+          "count": 0,
+          "denom": 17,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/17 (0.0%)"
+        }
+      },
+      "by_group_type": {
+        "colleagues": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "family": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "trip_friends": {
+          "count": 0,
+          "denom": 5,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/5 (0.0%)"
+        },
+        "unspecified": {
+          "count": 7,
+          "denom": 80,
+          "percent": 8.75,
+          "suppressed": false,
+          "label": "at least 7/80 (8.75%)"
+        }
+      },
+      "by_speaker_role": {
+        "creator_payer": {
+          "count": 1,
+          "denom": 5,
+          "percent": 20.0,
+          "suppressed": false,
+          "label": "at least 1/5 (20.0%)"
+        },
+        "debtor": {
+          "count": 0,
+          "denom": 2,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/2)"
+        },
+        "not_stated": {
+          "count": 6,
+          "denom": 80,
+          "percent": 7.5,
+          "suppressed": false,
+          "label": "at least 6/80 (7.5%)"
+        }
+      },
+      "pooled_equal_weight_per_source": {
+        "percent": 5.31,
+        "label": "at least 5.31% (pooled, equal weight per source; sources with >=8 relevant items); excluded: too few: YouTube (1)",
+        "included_sources": [
+          "Apple App Store",
+          "Google Play",
+          "Reddit"
+        ],
+        "excluded_sources": [
+          "YouTube"
+        ],
+        "components": {
+          "Apple App Store": {
+            "count": 1,
+            "denom": 16,
+            "percent": 6.25
+          },
+          "Google Play": {
+            "count": 6,
+            "denom": 62,
+            "percent": 9.68
+          },
+          "Reddit": {
+            "count": 0,
+            "denom": 8,
+            "percent": 0.0
+          },
+          "YouTube": {
+            "count": 0,
+            "denom": 1,
+            "percent": 0.0,
+            "excluded": "too few"
+          }
+        }
+      },
+      "ai_only": {
+        "count": 7,
+        "denom": 87,
+        "percent": 8.05,
+        "suppressed": false,
+        "label": "at least 7/87 (8.05%)"
+      },
+      "after_human_corrections": {
+        "count": 7,
+        "denom": 87,
+        "percent": 8.05,
+        "suppressed": false,
+        "label": "at least 7/87 (8.05%)"
+      }
+    },
+    {
+      "theme_id": "trust_or_clarity",
+      "name": "Trust or clarity",
+      "description": "doubt about amounts, balances or who paid",
+      "overall": {
+        "count": 3,
+        "denom": 87,
+        "percent": 3.45,
+        "suppressed": false,
+        "label": "at least 3/87 (3.45%)"
+      },
+      "by_source": {
+        "Apple App Store": {
+          "count": 0,
+          "denom": 16,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/16 (0.0%)"
+        },
+        "Google Play": {
+          "count": 2,
+          "denom": 62,
+          "percent": 3.23,
+          "suppressed": false,
+          "label": "at least 2/62 (3.23%)"
+        },
+        "Reddit": {
+          "count": 1,
+          "denom": 8,
+          "percent": 12.5,
+          "suppressed": false,
+          "label": "at least 1/8 (12.5%)"
+        },
+        "YouTube": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        }
+      },
+      "by_tone": {
+        "complaint": {
+          "count": 3,
+          "denom": 42,
+          "percent": 7.14,
+          "suppressed": false,
+          "label": "at least 3/42 (7.14%)"
+        },
+        "neutral": {
+          "count": 0,
+          "denom": 28,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/28 (0.0%)"
+        },
+        "praise": {
+          "count": 0,
+          "denom": 17,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/17 (0.0%)"
+        }
+      },
+      "by_group_type": {
+        "colleagues": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "family": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "trip_friends": {
+          "count": 0,
+          "denom": 5,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/5 (0.0%)"
+        },
+        "unspecified": {
+          "count": 3,
+          "denom": 80,
+          "percent": 3.75,
+          "suppressed": false,
+          "label": "at least 3/80 (3.75%)"
+        }
+      },
+      "by_speaker_role": {
+        "creator_payer": {
+          "count": 1,
+          "denom": 5,
+          "percent": 20.0,
+          "suppressed": false,
+          "label": "at least 1/5 (20.0%)"
+        },
+        "debtor": {
+          "count": 1,
+          "denom": 2,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (1/2)"
+        },
+        "not_stated": {
+          "count": 1,
+          "denom": 80,
+          "percent": 1.25,
+          "suppressed": false,
+          "label": "at least 1/80 (1.25%)"
+        }
+      },
+      "pooled_equal_weight_per_source": {
+        "percent": 5.24,
+        "label": "at least 5.24% (pooled, equal weight per source; sources with >=8 relevant items); excluded: too few: YouTube (1)",
+        "included_sources": [
+          "Apple App Store",
+          "Google Play",
+          "Reddit"
+        ],
+        "excluded_sources": [
+          "YouTube"
+        ],
+        "components": {
+          "Apple App Store": {
+            "count": 0,
+            "denom": 16,
+            "percent": 0.0
+          },
+          "Google Play": {
+            "count": 2,
+            "denom": 62,
+            "percent": 3.23
+          },
+          "Reddit": {
+            "count": 1,
+            "denom": 8,
+            "percent": 12.5
+          },
+          "YouTube": {
+            "count": 0,
+            "denom": 1,
+            "percent": 0.0,
+            "excluded": "too few"
+          }
+        }
+      },
+      "ai_only": {
+        "count": 3,
+        "denom": 87,
+        "percent": 3.45,
+        "suppressed": false,
+        "label": "at least 3/87 (3.45%)"
+      },
+      "after_human_corrections": {
+        "count": 3,
+        "denom": 87,
+        "percent": 3.45,
+        "suppressed": false,
+        "label": "at least 3/87 (3.45%)"
+      }
+    },
+    {
+      "theme_id": "settled_quickly",
+      "name": "Settled quickly",
+      "description": "payment was settled fast, and why",
+      "overall": {
+        "count": 2,
+        "denom": 87,
+        "percent": 2.3,
+        "suppressed": false,
+        "label": "at least 2/87 (2.3%)"
+      },
+      "by_source": {
+        "Apple App Store": {
+          "count": 0,
+          "denom": 16,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/16 (0.0%)"
+        },
+        "Google Play": {
+          "count": 1,
+          "denom": 62,
+          "percent": 1.61,
+          "suppressed": false,
+          "label": "at least 1/62 (1.61%)"
+        },
+        "Reddit": {
+          "count": 1,
+          "denom": 8,
+          "percent": 12.5,
+          "suppressed": false,
+          "label": "at least 1/8 (12.5%)"
+        },
+        "YouTube": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        }
+      },
+      "by_tone": {
+        "complaint": {
+          "count": 0,
+          "denom": 42,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/42 (0.0%)"
+        },
+        "neutral": {
+          "count": 2,
+          "denom": 28,
+          "percent": 7.14,
+          "suppressed": false,
+          "label": "at least 2/28 (7.14%)"
+        },
+        "praise": {
+          "count": 0,
+          "denom": 17,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/17 (0.0%)"
+        }
+      },
+      "by_group_type": {
+        "colleagues": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "family": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "trip_friends": {
+          "count": 0,
+          "denom": 5,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/5 (0.0%)"
+        },
+        "unspecified": {
+          "count": 2,
+          "denom": 80,
+          "percent": 2.5,
+          "suppressed": false,
+          "label": "at least 2/80 (2.5%)"
+        }
+      },
+      "by_speaker_role": {
+        "creator_payer": {
+          "count": 0,
+          "denom": 5,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/5 (0.0%)"
+        },
+        "debtor": {
+          "count": 0,
+          "denom": 2,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/2)"
+        },
+        "not_stated": {
+          "count": 2,
+          "denom": 80,
+          "percent": 2.5,
+          "suppressed": false,
+          "label": "at least 2/80 (2.5%)"
+        }
+      },
+      "pooled_equal_weight_per_source": {
+        "percent": 4.7,
+        "label": "at least 4.7% (pooled, equal weight per source; sources with >=8 relevant items); excluded: too few: YouTube (1)",
+        "included_sources": [
+          "Apple App Store",
+          "Google Play",
+          "Reddit"
+        ],
+        "excluded_sources": [
+          "YouTube"
+        ],
+        "components": {
+          "Apple App Store": {
+            "count": 0,
+            "denom": 16,
+            "percent": 0.0
+          },
+          "Google Play": {
+            "count": 1,
+            "denom": 62,
+            "percent": 1.61
+          },
+          "Reddit": {
+            "count": 1,
+            "denom": 8,
+            "percent": 12.5
+          },
+          "YouTube": {
+            "count": 0,
+            "denom": 1,
+            "percent": 0.0,
+            "excluded": "too few"
+          }
+        }
+      },
+      "ai_only": {
+        "count": 2,
+        "denom": 87,
+        "percent": 2.3,
+        "suppressed": false,
+        "label": "at least 2/87 (2.3%)"
+      },
+      "after_human_corrections": {
+        "count": 2,
+        "denom": 87,
+        "percent": 2.3,
+        "suppressed": false,
+        "label": "at least 2/87 (2.3%)"
+      }
+    },
+    {
+      "theme_id": "no_clear_point",
+      "name": "No clear point",
+      "description": "none of the above",
+      "overall": {
+        "count": 3,
+        "denom": 87,
+        "percent": 3.45,
+        "suppressed": false,
+        "label": "at least 3/87 (3.45%)"
+      },
+      "by_source": {
+        "Apple App Store": {
+          "count": 1,
+          "denom": 16,
+          "percent": 6.25,
+          "suppressed": false,
+          "label": "at least 1/16 (6.25%)"
+        },
+        "Google Play": {
+          "count": 2,
+          "denom": 62,
+          "percent": 3.23,
+          "suppressed": false,
+          "label": "at least 2/62 (3.23%)"
+        },
+        "Reddit": {
+          "count": 0,
+          "denom": 8,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/8 (0.0%)"
+        },
+        "YouTube": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        }
+      },
+      "by_tone": {
+        "complaint": {
+          "count": 2,
+          "denom": 42,
+          "percent": 4.76,
+          "suppressed": false,
+          "label": "at least 2/42 (4.76%)"
+        },
+        "neutral": {
+          "count": 1,
+          "denom": 28,
+          "percent": 3.57,
+          "suppressed": false,
+          "label": "at least 1/28 (3.57%)"
+        },
+        "praise": {
+          "count": 0,
+          "denom": 17,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/17 (0.0%)"
+        }
+      },
+      "by_group_type": {
+        "colleagues": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "family": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "trip_friends": {
+          "count": 1,
+          "denom": 5,
+          "percent": 20.0,
+          "suppressed": false,
+          "label": "at least 1/5 (20.0%)"
+        },
+        "unspecified": {
+          "count": 2,
+          "denom": 80,
+          "percent": 2.5,
+          "suppressed": false,
+          "label": "at least 2/80 (2.5%)"
+        }
+      },
+      "by_speaker_role": {
+        "creator_payer": {
+          "count": 0,
+          "denom": 5,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/5 (0.0%)"
+        },
+        "debtor": {
+          "count": 0,
+          "denom": 2,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/2)"
+        },
+        "not_stated": {
+          "count": 3,
+          "denom": 80,
+          "percent": 3.75,
+          "suppressed": false,
+          "label": "at least 3/80 (3.75%)"
+        }
+      },
+      "pooled_equal_weight_per_source": {
+        "percent": 3.16,
+        "label": "at least 3.16% (pooled, equal weight per source; sources with >=8 relevant items); excluded: too few: YouTube (1)",
+        "included_sources": [
+          "Apple App Store",
+          "Google Play",
+          "Reddit"
+        ],
+        "excluded_sources": [
+          "YouTube"
+        ],
+        "components": {
+          "Apple App Store": {
+            "count": 1,
+            "denom": 16,
+            "percent": 6.25
+          },
+          "Google Play": {
+            "count": 2,
+            "denom": 62,
+            "percent": 3.23
+          },
+          "Reddit": {
+            "count": 0,
+            "denom": 8,
+            "percent": 0.0
+          },
+          "YouTube": {
+            "count": 0,
+            "denom": 1,
+            "percent": 0.0,
+            "excluded": "too few"
+          }
+        }
+      },
+      "ai_only": {
+        "count": 3,
+        "denom": 87,
+        "percent": 3.45,
+        "suppressed": false,
+        "label": "at least 3/87 (3.45%)"
+      },
+      "after_human_corrections": {
+        "count": 3,
+        "denom": 87,
+        "percent": 3.45,
+        "suppressed": false,
+        "label": "at least 3/87 (3.45%)"
+      }
+    },
+    {
+      "theme_id": "general_praise",
+      "name": "General praise",
+      "description": "General praise for the app or its usefulness for splitting, with no mention of paying, settling, balances or reminders.",
+      "overall": {
+        "count": 21,
+        "denom": 87,
+        "percent": 24.14,
+        "suppressed": false,
+        "label": "at least 21/87 (24.14%)"
+      },
+      "by_source": {
+        "Apple App Store": {
+          "count": 14,
+          "denom": 16,
+          "percent": 87.5,
+          "suppressed": false,
+          "label": "at least 14/16 (87.5%)"
+        },
+        "Google Play": {
+          "count": 7,
+          "denom": 62,
+          "percent": 11.29,
+          "suppressed": false,
+          "label": "at least 7/62 (11.29%)"
+        },
+        "Reddit": {
+          "count": 0,
+          "denom": 8,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/8 (0.0%)"
+        },
+        "YouTube": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        }
+      },
+      "by_tone": {
+        "complaint": {
+          "count": 1,
+          "denom": 42,
+          "percent": 2.38,
+          "suppressed": false,
+          "label": "at least 1/42 (2.38%)"
+        },
+        "neutral": {
+          "count": 3,
+          "denom": 28,
+          "percent": 10.71,
+          "suppressed": false,
+          "label": "at least 3/28 (10.71%)"
+        },
+        "praise": {
+          "count": 17,
+          "denom": 17,
+          "percent": 100.0,
+          "suppressed": false,
+          "label": "at least 17/17 (100.0%)"
+        }
+      },
+      "by_group_type": {
+        "colleagues": {
+          "count": 1,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (1/1)"
+        },
+        "family": {
+          "count": 1,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (1/1)"
+        },
+        "trip_friends": {
+          "count": 3,
+          "denom": 5,
+          "percent": 60.0,
+          "suppressed": false,
+          "label": "at least 3/5 (60.0%)"
+        },
+        "unspecified": {
+          "count": 16,
+          "denom": 80,
+          "percent": 20.0,
+          "suppressed": false,
+          "label": "at least 16/80 (20.0%)"
+        }
+      },
+      "by_speaker_role": {
+        "creator_payer": {
+          "count": 1,
+          "denom": 5,
+          "percent": 20.0,
+          "suppressed": false,
+          "label": "at least 1/5 (20.0%)"
+        },
+        "debtor": {
+          "count": 0,
+          "denom": 2,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/2)"
+        },
+        "not_stated": {
+          "count": 20,
+          "denom": 80,
+          "percent": 25.0,
+          "suppressed": false,
+          "label": "at least 20/80 (25.0%)"
+        }
+      },
+      "pooled_equal_weight_per_source": {
+        "percent": 32.93,
+        "label": "at least 32.93% (pooled, equal weight per source; sources with >=8 relevant items); excluded: too few: YouTube (1)",
+        "included_sources": [
+          "Apple App Store",
+          "Google Play",
+          "Reddit"
+        ],
+        "excluded_sources": [
+          "YouTube"
+        ],
+        "components": {
+          "Apple App Store": {
+            "count": 14,
+            "denom": 16,
+            "percent": 87.5
+          },
+          "Google Play": {
+            "count": 7,
+            "denom": 62,
+            "percent": 11.29
+          },
+          "Reddit": {
+            "count": 0,
+            "denom": 8,
+            "percent": 0.0
+          },
+          "YouTube": {
+            "count": 0,
+            "denom": 1,
+            "percent": 0.0,
+            "excluded": "too few"
+          }
+        }
+      },
+      "ai_only": {
+        "count": 21,
+        "denom": 87,
+        "percent": 24.14,
+        "suppressed": false,
+        "label": "at least 21/87 (24.14%)"
+      },
+      "after_human_corrections": {
+        "count": 21,
+        "denom": 87,
+        "percent": 24.14,
+        "suppressed": false,
+        "label": "at least 21/87 (24.14%)"
+      }
+    },
+    {
+      "theme_id": "settling_outside_app",
+      "name": "Settling outside app",
+      "description": "Mentions paying or settling outside the app (cash, UPI, WhatsApp, in person) and/or manually confirming or recording that payment in the app.",
+      "overall": {
+        "count": 5,
+        "denom": 87,
+        "percent": 5.75,
+        "suppressed": false,
+        "label": "at least 5/87 (5.75%)"
+      },
+      "by_source": {
+        "Apple App Store": {
+          "count": 1,
+          "denom": 16,
+          "percent": 6.25,
+          "suppressed": false,
+          "label": "at least 1/16 (6.25%)"
+        },
+        "Google Play": {
+          "count": 1,
+          "denom": 62,
+          "percent": 1.61,
+          "suppressed": false,
+          "label": "at least 1/62 (1.61%)"
+        },
+        "Reddit": {
+          "count": 3,
+          "denom": 8,
+          "percent": 37.5,
+          "suppressed": false,
+          "label": "at least 3/8 (37.5%)"
+        },
+        "YouTube": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        }
+      },
+      "by_tone": {
+        "complaint": {
+          "count": 1,
+          "denom": 42,
+          "percent": 2.38,
+          "suppressed": false,
+          "label": "at least 1/42 (2.38%)"
+        },
+        "neutral": {
+          "count": 4,
+          "denom": 28,
+          "percent": 14.29,
+          "suppressed": false,
+          "label": "at least 4/28 (14.29%)"
+        },
+        "praise": {
+          "count": 0,
+          "denom": 17,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/17 (0.0%)"
+        }
+      },
+      "by_group_type": {
+        "colleagues": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "family": {
+          "count": 0,
+          "denom": 1,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/1)"
+        },
+        "trip_friends": {
+          "count": 0,
+          "denom": 5,
+          "percent": 0.0,
+          "suppressed": false,
+          "label": "at least 0/5 (0.0%)"
+        },
+        "unspecified": {
+          "count": 5,
+          "denom": 80,
+          "percent": 6.25,
+          "suppressed": false,
+          "label": "at least 5/80 (6.25%)"
+        }
+      },
+      "by_speaker_role": {
+        "creator_payer": {
+          "count": 1,
+          "denom": 5,
+          "percent": 20.0,
+          "suppressed": false,
+          "label": "at least 1/5 (20.0%)"
+        },
+        "debtor": {
+          "count": 0,
+          "denom": 2,
+          "percent": null,
+          "suppressed": true,
+          "label": "n<5 (0/2)"
+        },
+        "not_stated": {
+          "count": 4,
+          "denom": 80,
+          "percent": 5.0,
+          "suppressed": false,
+          "label": "at least 4/80 (5.0%)"
+        }
+      },
+      "pooled_equal_weight_per_source": {
+        "percent": 15.12,
+        "label": "at least 15.12% (pooled, equal weight per source; sources with >=8 relevant items); excluded: too few: YouTube (1)",
+        "included_sources": [
+          "Apple App Store",
+          "Google Play",
+          "Reddit"
+        ],
+        "excluded_sources": [
+          "YouTube"
+        ],
+        "components": {
+          "Apple App Store": {
+            "count": 1,
+            "denom": 16,
+            "percent": 6.25
+          },
+          "Google Play": {
+            "count": 1,
+            "denom": 62,
+            "percent": 1.61
+          },
+          "Reddit": {
+            "count": 3,
+            "denom": 8,
+            "percent": 37.5
+          },
+          "YouTube": {
+            "count": 0,
+            "denom": 1,
+            "percent": 0.0,
+            "excluded": "too few"
+          }
+        }
+      },
+      "ai_only": {
+        "count": 5,
+        "denom": 87,
+        "percent": 5.75,
+        "suppressed": false,
+        "label": "at least 5/87 (5.75%)"
+      },
+      "after_human_corrections": {
+        "count": 5,
+        "denom": 87,
+        "percent": 5.75,
+        "suppressed": false,
+        "label": "at least 5/87 (5.75%)"
+      }
+    }
+  ]
+}

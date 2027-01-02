@@ -1,0 +1,593 @@
+[
+  {
+    "id": "trip_friends",
+    "label": "Trip with friends (one person skips an activity)",
+    "example_badge": "Example (no live AI)",
+    "text": "Weekend trip: Me paid ₹3,200 for the cab for all four of us (Asha, Me, Ravi, Neel). Asha paid 1.2k for museum tickets, Neel did not come. Ravi paid Rs 900 for snacks for everyone.",
+    "payday_day": 10,
+    "parsed": {
+      "is_expense": true,
+      "people": [
+        "Asha",
+        "Me",
+        "Ravi",
+        "Neel"
+      ],
+      "items": [
+        {
+          "description": "Cab to the trip",
+          "amount_inr": 3200,
+          "paid_by": "Me",
+          "shared_by": [
+            "Asha",
+            "Me",
+            "Ravi",
+            "Neel"
+          ],
+          "shared_basis": "stated",
+          "split_type": "equal",
+          "custom_shares": null,
+          "quote": "Me paid ₹3,200 for the cab for all four of us (Asha, Me, Ravi, Neel)",
+          "confidence": 1
+        },
+        {
+          "description": "Museum tickets",
+          "amount_inr": 1200,
+          "paid_by": "Asha",
+          "shared_by": [
+            "Asha",
+            "Me",
+            "Ravi"
+          ],
+          "shared_basis": "stated",
+          "split_type": "equal",
+          "custom_shares": null,
+          "quote": "Asha paid 1.2k for museum tickets, Neel did not come",
+          "confidence": 1
+        },
+        {
+          "description": "Snacks",
+          "amount_inr": 900,
+          "paid_by": "Ravi",
+          "shared_by": [
+            "Asha",
+            "Me",
+            "Ravi",
+            "Neel"
+          ],
+          "shared_basis": "stated",
+          "split_type": "equal",
+          "custom_shares": null,
+          "quote": "Ravi paid Rs 900 for snacks for everyone",
+          "confidence": 1
+        }
+      ],
+      "ambiguities": []
+    },
+    "today_ist": "2027-01-05",
+    "plan": {
+      "people": [
+        "Asha",
+        "Me",
+        "Ravi",
+        "Neel"
+      ],
+      "items": [
+        {
+          "index": 0,
+          "description": "Cab to the trip",
+          "amount_inr": 3200,
+          "amount_label": "₹3,200",
+          "paid_by": "Me",
+          "shared_by": [
+            "Asha",
+            "Me",
+            "Ravi",
+            "Neel"
+          ],
+          "shared_basis": "stated",
+          "split_type": "equal",
+          "verified": true,
+          "amount_verified": true,
+          "quote": "Me paid ₹3,200 for the cab for all four of us (Asha, Me, Ravi, Neel)"
+        },
+        {
+          "index": 1,
+          "description": "Museum tickets",
+          "amount_inr": 1200,
+          "amount_label": "₹1,200",
+          "paid_by": "Asha",
+          "shared_by": [
+            "Asha",
+            "Me",
+            "Ravi"
+          ],
+          "shared_basis": "stated",
+          "split_type": "equal",
+          "verified": true,
+          "amount_verified": true,
+          "quote": "Asha paid 1.2k for museum tickets, Neel did not come"
+        },
+        {
+          "index": 2,
+          "description": "Snacks",
+          "amount_inr": 900,
+          "amount_label": "₹900",
+          "paid_by": "Ravi",
+          "shared_by": [
+            "Asha",
+            "Me",
+            "Ravi",
+            "Neel"
+          ],
+          "shared_basis": "stated",
+          "split_type": "equal",
+          "verified": true,
+          "amount_verified": true,
+          "quote": "Ravi paid Rs 900 for snacks for everyone"
+        }
+      ],
+      "excluded_items": [],
+      "needs_check": [],
+      "total_inr": 5300,
+      "total_label": "₹5,300",
+      "balances": [
+        {
+          "person": "Asha",
+          "net_paise": -22500,
+          "net_inr": -225,
+          "net_label": "₹-225",
+          "paid_inr": 1200,
+          "share_inr": 1425
+        },
+        {
+          "person": "Me",
+          "net_paise": 177500,
+          "net_inr": 1775,
+          "net_label": "+₹1,775",
+          "paid_inr": 3200,
+          "share_inr": 1425
+        },
+        {
+          "person": "Ravi",
+          "net_paise": -52500,
+          "net_inr": -525,
+          "net_label": "₹-525",
+          "paid_inr": 900,
+          "share_inr": 1425
+        },
+        {
+          "person": "Neel",
+          "net_paise": -102500,
+          "net_inr": -1025,
+          "net_label": "₹-1,025",
+          "paid_inr": 0,
+          "share_inr": 1025
+        }
+      ],
+      "transfers": [
+        {
+          "from": "Neel",
+          "to": "Me",
+          "amount_paise": 102500,
+          "amount_inr": 1025,
+          "amount_label": "₹1,025"
+        },
+        {
+          "from": "Ravi",
+          "to": "Me",
+          "amount_paise": 52500,
+          "amount_inr": 525,
+          "amount_label": "₹525"
+        },
+        {
+          "from": "Asha",
+          "to": "Me",
+          "amount_paise": 22500,
+          "amount_inr": 225,
+          "amount_label": "₹225"
+        }
+      ],
+      "settle_by": [
+        {
+          "key": "plus_3",
+          "label": "+3 days",
+          "date": "2027-01-08",
+          "days_ahead": 3,
+          "is_payday": false,
+          "note": "",
+          "recommended": false
+        },
+        {
+          "key": "plus_7",
+          "label": "+7 days",
+          "date": "2027-01-12",
+          "days_ahead": 7,
+          "is_payday": false,
+          "note": "the 7-day goal",
+          "recommended": false
+        },
+        {
+          "key": "payday",
+          "label": "Next payday (day 10)",
+          "date": "2027-01-10",
+          "days_ahead": 5,
+          "is_payday": true,
+          "note": "",
+          "recommended": true
+        }
+      ],
+      "recommended_settle_by": {
+        "key": "payday",
+        "label": "Next payday (day 10)",
+        "date": "2027-01-10",
+        "days_ahead": 5,
+        "is_payday": true,
+        "note": "",
+        "recommended": true
+      },
+      "settle_by_today": "2027-01-05",
+      "note": "Shared expense note\nTotal: ₹5,300 across 3 items.\nPaid: Asha ₹1,200; Me ₹3,200; Ravi ₹900.\nEach person's share: Asha ₹1,425; Me ₹1,425; Ravi ₹1,425; Neel ₹1,025.\nWho pays whom:\n- Neel pays Me ₹1,025\n- Ravi pays Me ₹525\n- Asha pays Me ₹225\nSuggested settle-by date: 2027-01-10 (Next payday (day 10)).\nItems:\n- Cab to the trip: ₹3,200 (paid by Me, shared by Asha, Me, Ravi, Neel)\n- Museum tickets: ₹1,200 (paid by Asha, shared by Asha, Me, Ravi)\n- Snacks: ₹900 (paid by Ravi, shared by Asha, Me, Ravi, Neel)\nIf this date does not work for you, please reply with one that does so we can agree now.\nIf any line looks wrong, please say so before the settle-by date."
+    },
+    "checks": {
+      "quotes_verified": true,
+      "amounts_verified": true,
+      "balances_sum_zero": true,
+      "items_excluded": []
+    }
+  },
+  {
+    "id": "flatmates_unequal",
+    "label": "Flatmates with unequal shares",
+    "example_badge": "Example (no live AI)",
+    "text": "House groceries this month: Me paid ₹6,000. Asha uses the big room and agreed to pay ₹2,500, Me ₹2,000, Ravi ₹1,500. Ravi also paid ₹800 for the cleaner for all three of us.",
+    "payday_day": null,
+    "parsed": {
+      "is_expense": true,
+      "people": [
+        "Me",
+        "Asha",
+        "Ravi"
+      ],
+      "items": [
+        {
+          "description": "Groceries",
+          "amount_inr": 6000,
+          "paid_by": "Me",
+          "shared_by": [
+            "Me",
+            "Asha",
+            "Ravi"
+          ],
+          "shared_basis": "stated",
+          "split_type": "custom",
+          "custom_shares": {
+            "Me": 2000,
+            "Asha": 2500,
+            "Ravi": 1500
+          },
+          "quote": "Me paid ₹6,000. Asha uses the big room and agreed to pay ₹2,500, Me ₹2,000, Ravi ₹1,500",
+          "confidence": 1
+        },
+        {
+          "description": "Cleaner",
+          "amount_inr": 800,
+          "paid_by": "Ravi",
+          "shared_by": [
+            "Me",
+            "Asha",
+            "Ravi"
+          ],
+          "shared_basis": "stated",
+          "split_type": "equal",
+          "custom_shares": null,
+          "quote": "Ravi also paid ₹800 for the cleaner for all three of us",
+          "confidence": 1
+        }
+      ],
+      "ambiguities": []
+    },
+    "today_ist": "2027-01-05",
+    "plan": {
+      "people": [
+        "Me",
+        "Asha",
+        "Ravi"
+      ],
+      "items": [
+        {
+          "index": 0,
+          "description": "Groceries",
+          "amount_inr": 6000,
+          "amount_label": "₹6,000",
+          "paid_by": "Me",
+          "shared_by": [
+            "Me",
+            "Asha",
+            "Ravi"
+          ],
+          "shared_basis": "stated",
+          "split_type": "custom",
+          "verified": true,
+          "amount_verified": true,
+          "quote": "Me paid ₹6,000. Asha uses the big room and agreed to pay ₹2,500, Me ₹2,000, Ravi ₹1,500"
+        },
+        {
+          "index": 1,
+          "description": "Cleaner",
+          "amount_inr": 800,
+          "amount_label": "₹800",
+          "paid_by": "Ravi",
+          "shared_by": [
+            "Me",
+            "Asha",
+            "Ravi"
+          ],
+          "shared_basis": "stated",
+          "split_type": "equal",
+          "verified": true,
+          "amount_verified": true,
+          "quote": "Ravi also paid ₹800 for the cleaner for all three of us"
+        }
+      ],
+      "excluded_items": [],
+      "needs_check": [],
+      "total_inr": 6800,
+      "total_label": "₹6,800",
+      "balances": [
+        {
+          "person": "Me",
+          "net_paise": 373333,
+          "net_inr": 3733.33,
+          "net_label": "+₹3,733.33",
+          "paid_inr": 6000,
+          "share_inr": 2266.67
+        },
+        {
+          "person": "Asha",
+          "net_paise": -276667,
+          "net_inr": -2766.67,
+          "net_label": "₹-2,766.67",
+          "paid_inr": 0,
+          "share_inr": 2766.67
+        },
+        {
+          "person": "Ravi",
+          "net_paise": -96666,
+          "net_inr": -966.66,
+          "net_label": "₹-966.66",
+          "paid_inr": 800,
+          "share_inr": 1766.66
+        }
+      ],
+      "transfers": [
+        {
+          "from": "Asha",
+          "to": "Me",
+          "amount_paise": 276667,
+          "amount_inr": 2766.67,
+          "amount_label": "₹2,766.67"
+        },
+        {
+          "from": "Ravi",
+          "to": "Me",
+          "amount_paise": 96666,
+          "amount_inr": 966.66,
+          "amount_label": "₹966.66"
+        }
+      ],
+      "settle_by": [
+        {
+          "key": "plus_3",
+          "label": "+3 days",
+          "date": "2027-01-08",
+          "days_ahead": 3,
+          "is_payday": false,
+          "note": "",
+          "recommended": false
+        },
+        {
+          "key": "plus_7",
+          "label": "+7 days",
+          "date": "2027-01-12",
+          "days_ahead": 7,
+          "is_payday": false,
+          "note": "the 7-day goal",
+          "recommended": true
+        }
+      ],
+      "recommended_settle_by": {
+        "key": "plus_7",
+        "label": "+7 days",
+        "date": "2027-01-12",
+        "days_ahead": 7,
+        "is_payday": false,
+        "note": "the 7-day goal",
+        "recommended": true
+      },
+      "settle_by_today": "2027-01-05",
+      "note": "Shared expense note\nTotal: ₹6,800 across 2 items.\nPaid: Me ₹6,000; Ravi ₹800.\nEach person's share: Me ₹2,266.67; Asha ₹2,766.67; Ravi ₹1,766.66.\nWho pays whom:\n- Asha pays Me ₹2,766.67\n- Ravi pays Me ₹966.66\nSuggested settle-by date: 2027-01-12 (+7 days).\nItems:\n- Groceries: ₹6,000 (paid by Me, shared by Me, Asha, Ravi)\n- Cleaner: ₹800 (paid by Ravi, shared by Me, Asha, Ravi)\nIf this date does not work for you, please reply with one that does so we can agree now.\nIf any line looks wrong, please say so before the settle-by date."
+    },
+    "checks": {
+      "quotes_verified": true,
+      "amounts_verified": true,
+      "balances_sum_zero": true,
+      "items_excluded": []
+    }
+  },
+  {
+    "id": "colleague_lunch",
+    "label": "Colleague lunch",
+    "example_badge": "Example (no live AI)",
+    "text": "Team lunch today: I paid ₹1,450 for lunch for Me, Asha and Ravi. Asha paid ₹180 for the auto back for all three of us.",
+    "payday_day": null,
+    "parsed": {
+      "is_expense": true,
+      "people": [
+        "Me",
+        "Asha",
+        "Ravi"
+      ],
+      "items": [
+        {
+          "description": "Team lunch",
+          "amount_inr": 1450,
+          "paid_by": "Me",
+          "shared_by": [
+            "Me",
+            "Asha",
+            "Ravi"
+          ],
+          "shared_basis": "stated",
+          "split_type": "equal",
+          "custom_shares": null,
+          "quote": "I paid ₹1,450 for lunch for Me, Asha and Ravi",
+          "confidence": 1
+        },
+        {
+          "description": "Auto back",
+          "amount_inr": 180,
+          "paid_by": "Asha",
+          "shared_by": [
+            "Me",
+            "Asha",
+            "Ravi"
+          ],
+          "shared_basis": "stated",
+          "split_type": "equal",
+          "custom_shares": null,
+          "quote": "Asha paid ₹180 for the auto back for all three of us",
+          "confidence": 1
+        }
+      ],
+      "ambiguities": []
+    },
+    "today_ist": "2027-01-05",
+    "plan": {
+      "people": [
+        "Me",
+        "Asha",
+        "Ravi"
+      ],
+      "items": [
+        {
+          "index": 0,
+          "description": "Team lunch",
+          "amount_inr": 1450,
+          "amount_label": "₹1,450",
+          "paid_by": "Me",
+          "shared_by": [
+            "Me",
+            "Asha",
+            "Ravi"
+          ],
+          "shared_basis": "stated",
+          "split_type": "equal",
+          "verified": true,
+          "amount_verified": true,
+          "quote": "I paid ₹1,450 for lunch for Me, Asha and Ravi"
+        },
+        {
+          "index": 1,
+          "description": "Auto back",
+          "amount_inr": 180,
+          "amount_label": "₹180",
+          "paid_by": "Asha",
+          "shared_by": [
+            "Me",
+            "Asha",
+            "Ravi"
+          ],
+          "shared_basis": "stated",
+          "split_type": "equal",
+          "verified": true,
+          "amount_verified": true,
+          "quote": "Asha paid ₹180 for the auto back for all three of us"
+        }
+      ],
+      "excluded_items": [],
+      "needs_check": [],
+      "total_inr": 1630,
+      "total_label": "₹1,630",
+      "balances": [
+        {
+          "person": "Me",
+          "net_paise": 90667,
+          "net_inr": 906.67,
+          "net_label": "+₹906.67",
+          "paid_inr": 1450,
+          "share_inr": 543.33
+        },
+        {
+          "person": "Asha",
+          "net_paise": -36334,
+          "net_inr": -363.34,
+          "net_label": "₹-363.34",
+          "paid_inr": 180,
+          "share_inr": 543.34
+        },
+        {
+          "person": "Ravi",
+          "net_paise": -54333,
+          "net_inr": -543.33,
+          "net_label": "₹-543.33",
+          "paid_inr": 0,
+          "share_inr": 543.33
+        }
+      ],
+      "transfers": [
+        {
+          "from": "Ravi",
+          "to": "Me",
+          "amount_paise": 54333,
+          "amount_inr": 543.33,
+          "amount_label": "₹543.33"
+        },
+        {
+          "from": "Asha",
+          "to": "Me",
+          "amount_paise": 36334,
+          "amount_inr": 363.34,
+          "amount_label": "₹363.34"
+        }
+      ],
+      "settle_by": [
+        {
+          "key": "plus_3",
+          "label": "+3 days",
+          "date": "2027-01-08",
+          "days_ahead": 3,
+          "is_payday": false,
+          "note": "",
+          "recommended": false
+        },
+        {
+          "key": "plus_7",
+          "label": "+7 days",
+          "date": "2027-01-12",
+          "days_ahead": 7,
+          "is_payday": false,
+          "note": "the 7-day goal",
+          "recommended": true
+        }
+      ],
+      "recommended_settle_by": {
+        "key": "plus_7",
+        "label": "+7 days",
+        "date": "2027-01-12",
+        "days_ahead": 7,
+        "is_payday": false,
+        "note": "the 7-day goal",
+        "recommended": true
+      },
+      "settle_by_today": "2027-01-05",
+      "note": "Shared expense note\nTotal: ₹1,630 across 2 items.\nPaid: Me ₹1,450; Asha ₹180.\nEach person's share: Me ₹543.33; Asha ₹543.34; Ravi ₹543.33.\nWho pays whom:\n- Ravi pays Me ₹543.33\n- Asha pays Me ₹363.34\nSuggested settle-by date: 2027-01-12 (+7 days).\nItems:\n- Team lunch: ₹1,450 (paid by Me, shared by Me, Asha, Ravi)\n- Auto back: ₹180 (paid by Asha, shared by Me, Asha, Ravi)\nIf this date does not work for you, please reply with one that does so we can agree now.\nIf any line looks wrong, please say so before the settle-by date."
+    },
+    "checks": {
+      "quotes_verified": true,
+      "amounts_verified": true,
+      "balances_sum_zero": true,
+      "items_excluded": []
+    }
+  }
+]

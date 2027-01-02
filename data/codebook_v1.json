@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "themes": [
+    {
+      "id": "cant_find_split",
+      "name": "Can't find split",
+      "description": "a split or group is hidden, gone or hard to search"
+    },
+    {
+      "id": "forgot_to_settle",
+      "name": "Forgot to settle",
+      "description": "a pending payment is forgotten or delayed"
+    },
+    {
+      "id": "missing_reminder",
+      "name": "Missing reminder",
+      "description": "no reminder or notification about a split or dues"
+    },
+    {
+      "id": "no_view_of_dues",
+      "name": "No view of dues",
+      "description": "cannot see in one place who owes whom"
+    },
+    {
+      "id": "awkward_to_remind",
+      "name": "Awkward to remind",
+      "description": "discomfort or social tactics when asking for money"
+    },
+    {
+      "id": "split_creation_problem",
+      "name": "Split creation problem",
+      "description": "trouble creating or editing a split"
+    },
+    {
+      "id": "split_broken",
+      "name": "Split broken",
+      "description": "the split feature fails or has been removed"
+    },
+    {
+      "id": "trust_or_clarity",
+      "name": "Trust or clarity",
+      "description": "doubt about amounts, balances or who paid"
+    },
+    {
+      "id": "settled_quickly",
+      "name": "Settled quickly",
+      "description": "payment was settled fast, and why"
+    },
+    {
+      "id": "no_clear_point",
+      "name": "No clear point",
+      "description": "none of the above"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# One keyword/phrase per line. Case-insensitive substring match.
+# Used as a cheap prefilter before the LLM relevance classifier.
+split
+splitting
+settle
+settled
+settlement
+owe
+owed
+owes
+pay back
+paid back
+pay me back
+reimburse
+reimbursement
+share expense
+shared expense
+group expense
+bill
+bills
+rent
+flatmate
+roommate
+trip
+goa
+dinner
+lunch
+cab
+uber
+ola
+splitwise
+google pay
+gpay
+phonepe
+paytm
+upi
+khata
+hisab
+hisaab
+chanda
+contribution

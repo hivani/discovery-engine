@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settle Plan</title>
+<style>
+  :root { --ink:#152238; --muted:#4a5b73; --blue:#0b5cab; --blue-bg:#e9f2fc; --orange:#a85100; --orange-bg:#fff1e3; --line:#cbd5e1; --bg:#f7f9fc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; font-size:16px; line-height:1.55; color:var(--ink); background:var(--bg); }
+  main { max-width:960px; margin:0 auto; padding:24px 20px 80px; }
+  header { background:var(--blue); color:#fff; padding:26px 20px; }
+  header .inner { max-width:960px; margin:0 auto; }
+  h1 { font-size:30px; margin:0 0 8px; }
+  h2 { font-size:21px; margin:26px 0 10px; border-bottom:2px solid var(--line); padding-bottom:6px; }
+  h3 { font-size:18px; margin:16px 0 6px; }
+  p { margin:8px 0; }
+  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px 20px; margin-top:18px; }
+  label { display:block; font-weight:600; margin-top:12px; }
+  textarea, input[type=number] { font:inherit; padding:10px; border:1px solid var(--line); border-radius:6px; width:100%; }
+  textarea { min-height:150px; }
+  input[type=number] { width:120px; }
+  button { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--blue); background:var(--blue); color:#fff; cursor:pointer; margin:8px 8px 8px 0; }
+  button.secondary { background:#fff; color:var(--blue); }
+  button:disabled { opacity:0.6; cursor:not-allowed; }
+  table { border-collapse:collapse; width:100%; margin:10px 0; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; }
+  th { background:var(--blue-bg); }
+  .num { text-align:right; white-space:nowrap; }
+  .notice { background:var(--orange-bg); color:var(--orange); border-left:5px solid var(--orange); padding:10px 14px; margin:12px 0; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:12px; font-weight:600; border:1px solid var(--blue); background:var(--blue-bg); color:var(--blue); }
+  .pill.warn { border-color:var(--orange); background:var(--orange-bg); color:var(--orange); }
+  .note-box { background:#f1f5f9; border:1px solid var(--line); border-radius:6px; padding:14px; white-space:pre-wrap; margin:10px 0; }
+  .examples { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .status-line { font-weight:600; margin:10px 0; }
+  ul { padding-left:22px; }
+  .feedback-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .feedback-row button.active { background:var(--orange); border-color:var(--orange); }
+</style>
+</head>
+<body>
+<header><div class="inner">
+  <h1>Settle Plan</h1>
+  <p>Paste your messy expense notes. Get a clear split, a settle-by date and a note you post yourself. Nothing is sent or paid from here.</p>
+</div></header>
+<main>
+  <section id="input-section">
+    <div class="notice" role="note">⚠ Use fictional names or initials. Do not paste phone numbers, UPI ids or bank details.</div>
+    <label for="notes">Your messy expense notes (English, Hindi or Hinglish)</label>
+    <textarea id="notes" placeholder="Example: I paid ₹3,200 for the cab for all four of us. Asha paid 1.2k for tickets, Neel did not come…"></textarea>
+    <label for="payday">Group's usual payday (day of month, optional)</label>
+    <input id="payday" type="number" min="1" max="31" inputmode="numeric" placeholder="e.g. 10">
+    <div>
+      <button id="make-plan" type="button">Make my plan</button>
+      <button id="try-example" class="secondary" type="button">Try an example</button>
+    </div>
+    <div class="examples" id="example-buttons"></div>
+    <p id="status" class="status-line" role="status"></p>
+  </section>
+
+  <section id="answers-section" hidden>
+    <h2>Needs your check</h2>
+    <div id="answers-list"></div>
+    <button id="update-plan" type="button">Update plan</button>
+  </section>
+
+  <section id="results-section" hidden>
+    <h2>Your plan</h2>
+    <p id="total-line"></p>
+    <h3>Items understood</h3>
+    <table id="items-table"></table>
+    <h3>Not included, please check</h3>
+    <div id="excluded-list"></div>
+    <h3>Who pays whom</h3>
+    <div id="transfers-list"></div>
+    <h3>Suggested settle-by dates</h3>
+    <div id="settleby-list"></div>
+    <h3>Group note (copy and post yourself)</h3>
+    <div class="note-box" id="note-box"></div>
+    <button id="copy-note" type="button">Copy note</button>
+    <p id="checks-line" class="status-line"></p>
+  </section>
+
+  <section id="feedback-section" hidden>
+    <h2>Quick feedback</h2>
+    <div class="feedback-row"><span>Are the numbers right?</span>
+      <button type="button" data-fb="numbers_yes">Yes</button>
+      <button type="button" data-fb="numbers_partly">Partly</button>
+      <button type="button" data-fb="numbers_no">No</button>
+    </div>
+    <div class="feedback-row"><span>Would you post this note in your group?</span>
+      <button type="button" data-fb="post_yes">Yes</button>
+      <button type="button" data-fb="post_maybe">Maybe</button>
+      <button type="button" data-fb="post_no">No</button>
+    </div>
+  </section>
+
+  <section id="log-section">
+    <h2>Test log</h2>
+    <p>No names, notes or amounts are stored in this log — only event types, checks and timing.</p>
+    <button id="copy-log" class="secondary" type="button">Copy my test log</button>
+    <p id="log-status" class="status-line"></p>
+  </section>
+</main>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined && text !== null) n.textContent = String(text); if (cls) n.className = cls; return n; };
+const LOG_KEY = 'settle_plan_test_log';
+const BUSY = 'The free AI capacity is used up right now. Try an example below or come back later.';
+const state = { examples: [], current: null, pendingAnswers: [], log: [] };
+
+function readLog() {
+  try { const raw = localStorage.getItem(LOG_KEY); const arr = raw ? JSON.parse(raw) : []; state.log = Array.isArray(arr) ? arr : []; }
+  catch (_) { state.log = []; }
+}
+function logEvent(event, extra = {}) {
+  const entry = { t: new Date().toISOString(), event, ...extra };
+  state.log.push(entry);
+  try { localStorage.setItem(LOG_KEY, JSON.stringify(state.log)); } catch (_) { /* page still works */ }
+}
+function setStatus(text, warn = false) {
+  const s = $('status');
+  s.textContent = (warn ? '⚠ ' : '✓ ') + text;
+  s.style.color = warn ? '#a85100' : '#0b5cab';
+}
+function table(headers, rows) {
+  const t = el('table'), hr = el('tr');
+  headers.forEach((h) => hr.appendChild(el('th', h)));
+  t.appendChild(hr);
+  rows.forEach((r) => { const tr = el('tr'); r.forEach((c) => tr.appendChild(typeof c === 'object' && c.nodeType ? c : el('td', c))); t.appendChild(tr); });
+  return t;
+}
+function pill(text, warn = false) { return el('span', (warn ? '⚠ ' : '✓ ') + text, 'pill' + (warn ? ' warn' : '')); }
+
+function showResult(bundle, fromExample) {
+  state.current = bundle;
+  const plan = bundle.plan, checks = bundle.checks;
+  $('total-line').textContent = 'Total across included items: ' + plan.total_label + '. All amounts and transfers below are computed in code.';
+  const itemsTable = table(['Item', 'Amount', 'Paid by', 'Shared by', 'Check'], plan.items.map((it) => [
+    it.description, it.amount_label, it.paid_by, it.shared_by.join(', '),
+    pill((it.verified ? 'verified' : 'check') + (it.amount_verified ? '' : ', amount not verified'), !it.amount_verified),
+  ]));
+  $('items-table').replaceChildren(itemsTable);
+
+  const excluded = $('excluded-list'); excluded.replaceChildren();
+  if (checks.items_excluded.length === 0) excluded.appendChild(el('p', 'None.'));
+  else {
+    const ul = el('ul');
+    checks.items_excluded.forEach((e) => ul.appendChild(el('li', `${e.description || 'Item ' + (e.item_index + 1)}: ${e.reason}`)));
+    excluded.appendChild(ul);
+  }
+
+  const transfers = $('transfers-list'); transfers.replaceChildren();
+  if (plan.transfers.length === 0) transfers.appendChild(el('p', 'No transfers needed.'));
+  else {
+    const ul = el('ul');
+    plan.transfers.forEach((t) => ul.appendChild(el('li', `${t.from} pays ${t.to} ${t.amount_label}`)));
+    transfers.appendChild(ul);
+  }
+
+  const sb = $('settleby-list'); sb.replaceChildren();
+  const ul = el('ul');
+  plan.settle_by.forEach((o) => {
+    const li = el('li', `${o.date} — ${o.label}` + (o.note ? ` (${o.note})` : '') + ' ');
+    if (o.recommended) li.appendChild(pill('recommended'));
+    ul.appendChild(li);
+  });
+  sb.appendChild(ul);
+
+  $('note-box').textContent = plan.note;
+  const marks = [
+    'quotes_verified: ' + (checks.quotes_verified ? 'PASS' : 'CHECK'),
+    'amounts_verified: ' + (checks.amounts_verified ? 'PASS' : 'CHECK'),
+    'items_excluded: ' + checks.items_excluded.length,
+  ];
+  $('checks-line').textContent = 'Checks: totals add up ' + (checks.balances_sum_zero ? '✓ PASS' : '⚠ FAIL') + ' · ' + marks.join(' · ');
+  $('checks-line').style.color = checks.balances_sum_zero ? '#0b5cab' : '#a85100';
+
+  const answersSection = $('answers-section');
+  const needs = plan.needs_check || [];
+  answersSection.hidden = needs.length === 0;
+  const answerList = $('answers-list'); answerList.replaceChildren();
+  state.pendingAnswers = [];
+  needs.forEach((q, i) => {
+    const label = el('label', '◌ ' + q.question);
+    const input = el('input'); input.type = 'text'; input.dataset.q = q.question;
+    input.placeholder = 'Your group\'s answer (optional)';
+    label.appendChild(input);
+    answerList.appendChild(label);
+    state.pendingAnswers.push(input);
+  });
+  if (needs.length > 0) logEvent('ambiguities_shown', { count: needs.length });
+  $('results-section').hidden = false;
+  $('feedback-section').hidden = false;
+  logEvent(fromExample ? 'example_used' : 'plan_made', {
+    example_id: fromExample ? bundle.id : undefined,
+    latency_ms: bundle.latency_ms,
+    model_used: bundle.model_used || 'none (example)',
+    checks: checks.balances_sum_zero ? 'pass' : 'fail',
+    quotes_verified: checks.quotes_verified,
+    amounts_verified: checks.amounts_verified,
+    items_excluded: checks.items_excluded.length,
+  });
+}
+
+function showFailure(message) {
+  setStatus(message || BUSY, true);
+  $('results-section').hidden = true;
+  $('answers-section').hidden = true;
+}
+
+async function callApi(text, paydayDay) {
+  const resp = await fetch('../api/plan', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, payday_day: paydayDay }),
+  });
+  const data = await resp.json();
+  if (!resp.ok || !data.ok) return { error: data.message || BUSY, code: data.error || 'busy' };
+  return data;
+}
+
+async function makePlan() {
+  const text = $('notes').value.trim();
+  const paydayRaw = $('payday').value.trim();
+  const paydayDay = paydayRaw ? Number(paydayRaw) : null;
+  if (!text) { setStatus('Paste your messy expense notes first.', true); return; }
+  if (text.length > 3000) { setStatus('Please keep the notes under 3000 characters.', true); return; }
+  $('make-plan').disabled = true;
+  setStatus('◌ Making your plan…');
+  try {
+    const data = await callApi(text, paydayDay);
+    if (data.error) { showFailure(data.error); }
+    else showResult(data, false);
+  } catch (_) { showFailure(BUSY); }
+  finally { $('make-plan').disabled = false; }
+}
+
+function loadExamples() {
+  const bar = $('example-buttons'); bar.replaceChildren();
+  state.examples.forEach((ex) => {
+    const b = el('button', `${ex.label} — ${ex.example_badge}`, 'secondary');
+    b.type = 'button';
+    b.onclick = () => {
+      $('notes').value = ex.text;
+      $('payday').value = ex.payday_day === null ? '' : String(ex.payday_day);
+      setStatus('Loaded ' + ex.label + ' — ' + ex.example_badge);
+      showResult({ ...ex, latency_ms: 0, model_used: 'none (example)' }, true);
+    };
+    bar.appendChild(b);
+  });
+}
+
+function setupFeedback() {
+  document.querySelectorAll('[data-fb]').forEach((b) => {
+    b.onclick = () => {
+      document.querySelectorAll('[data-fb]').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active');
+      logEvent('feedback', { answer: b.dataset.fb });
+    };
+  });
+}
+
+function copyText(text, statusEl, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => { statusEl.textContent = okMsg; }, () => { statusEl.textContent = 'Select and copy manually.'; });
+  } else { statusEl.textContent = 'Select and copy manually.'; }
+}
+
+function setupButtons() {
+  $('make-plan').onclick = makePlan;
+  $('try-example').onclick = () => {
+    if (state.examples.length === 0) return;
+    const ex = state.examples[0];
+    $('notes').value = ex.text;
+    $('payday').value = ex.payday_day === null ? '' : String(ex.payday_day);
+    setStatus('Loaded ' + ex.label + ' — ' + ex.example_badge);
+    showResult({ ...ex, latency_ms: 0, model_used: 'none (example)' }, true);
+  };
+  $('update-plan').onclick = () => {
+    const answers = state.pendingAnswers.map((i) => i.value.trim()).filter(Boolean);
+    if (answers.length === 0) { setStatus('Add at least one answer before updating the plan.', true); return; }
+    const text = $('notes').value.trim() + '\nGroup answers: ' + answers.join('; ');
+    $('notes').value = text;
+    makePlan();
+  };
+  $('copy-note').onclick = () => {
+    if (!state.current) return;
+    copyText(state.current.plan.note, $('status'), '✓ Note copied — post it yourself in your group.');
+    logEvent('note_copied');
+  };
+  $('copy-log').onclick = () => {
+    const lines = state.log.map((e) => JSON.stringify(e)).join('\n');
+    copyText(lines, $('log-status'), '✓ Test log copied (' + state.log.length + ' events).');
+  };
+}
+
+(async function init() {
+  readLog();
+  try {
+    const r = await fetch('examples.json', { cache: 'no-store' });
+    if (r.ok) state.examples = await r.json();
+  } catch (_) { state.examples = []; }
+  loadExamples(); setupFeedback(); setupButtons();
+})();
+</script>
+</body>
+</html>

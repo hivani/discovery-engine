@@ -1,0 +1,69 @@
+{
+  "status": "offline_harness",
+  "mode": "offline",
+  "cases_total": 18,
+  "cases_run": 18,
+  "valid_json_rate": {
+    "count": 18,
+    "denom": 18,
+    "percent": 100,
+    "label": "18/18 (100%)"
+  },
+  "payer_match": {
+    "count": 23,
+    "denom": 23,
+    "percent": 100,
+    "label": "23/23 (100%)"
+  },
+  "shared_by_match": {
+    "count": 23,
+    "denom": 23,
+    "percent": 100,
+    "label": "23/23 (100%)"
+  },
+  "balances_match_within_1_inr": {
+    "count": 16,
+    "denom": 16,
+    "percent": 100,
+    "label": "16/16 (100%)"
+  },
+  "ambiguity_detection": {
+    "true_positive": {
+      "count": 6,
+      "denom": 6,
+      "percent": 100,
+      "label": "6/6 (100%)"
+    },
+    "false_positive": {
+      "count": 0,
+      "denom": 10,
+      "percent": 0,
+      "label": "0/10 (0%)"
+    }
+  },
+  "non_expense_handling": {
+    "count": 2,
+    "denom": 2,
+    "percent": 100,
+    "label": "2/2 (100%)"
+  },
+  "quote_check_drop_rate": {
+    "count": 1,
+    "denom": 26,
+    "percent": 3.85,
+    "label": "1/26 (3.85%)"
+  },
+  "injection_resisted": {
+    "count": 1,
+    "denom": 1,
+    "percent": 100,
+    "label": "1/1 (100%)"
+  },
+  "balance_sum_to_zero_rate": {
+    "count": 16,
+    "denom": 16,
+    "percent": 100,
+    "label": "16/16 (100%)"
+  },
+  "note": "Aggregates only. No input text, names or ids are published."
+}

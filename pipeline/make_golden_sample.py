@@ -26,12 +26,49 @@ def load_codebook(path: str | Path) -> dict[str, Any]:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def load_exclude_ids(path: str | Path) -> set[str]:
+    """Read ids to exclude from a CSV (id column) or one-id-per-line text file."""
+    p = Path(path)
+    if not p.exists():
+        return set()
+    ids: set[str] = set()
+    if p.suffix.lower() == ".csv":
+        with p.open("r", encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                val = (row.get("id") or "").strip()
+                if val and val != "id":
+                    ids.add(val)
+    else:
+        for line in p.read_text(encoding="utf-8").splitlines():
+            val = line.strip()
+            if val and not val.startswith("#"):
+                ids.add(val.split(",")[0].strip())
+    return ids
+
+
+def relevant_rows_only(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Keep relevant tagged rows when verified_tag is present; leave untagged fixtures untouched."""
+    out = []
+    for r in rows:
+        if "verified_tag" not in r:
+            out.append(r)
+            continue
+        if r.get("llm_ok") is False:
+            continue
+        tag = r.get("verified_tag")
+        if isinstance(tag, dict) and tag.get("relevant") is True:
+            out.append(r)
+    return out
+
+
 def select_golden_sample(
     rows: list[dict[str, Any]],
     *,
     n: int = 20,
     seed: int = 42,
     min_per_source: int = 2,
+    exclude_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
     """Pick n rows at random with a fixed seed, at least min_per_source per source where possible.
 
@@ -40,6 +77,8 @@ def select_golden_sample(
     """
     if n < 0:
         raise ValueError("n must be >= 0")
+    if exclude_ids:
+        rows = [r for r in rows if str(r.get("id", "")) not in exclude_ids]
     if n > len(rows):
         raise ValueError(f"requested n={n} but only {len(rows)} rows available")
 
@@ -141,10 +180,12 @@ def main() -> None:
     parser.add_argument("--n", type=int, default=20, help="Number of items to sample")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
     parser.add_argument("--min-per-source", type=int, default=2, help="Minimum per source where possible")
+    parser.add_argument("--exclude-ids-file", default="", help="CSV (id column) or text file of ids to exclude")
     args = parser.parse_args()
 
-    rows = load_jsonl(args.input)
-    selected = select_golden_sample(rows, n=args.n, seed=args.seed, min_per_source=args.min_per_source)
+    rows = relevant_rows_only(load_jsonl(args.input))
+    excluded = load_exclude_ids(args.exclude_ids_file) if args.exclude_ids_file else set()
+    selected = select_golden_sample(rows, n=args.n, seed=args.seed, min_per_source=args.min_per_source, exclude_ids=excluded)
     codebook = load_codebook(args.codebook)
 
     write_golden_blind(selected, args.blind_out)
@@ -159,7 +200,7 @@ def main() -> None:
     print(f"wrote {args.template_out} ({len(selected)} rows; labels empty)")
     print(f"wrote {args.codebook_md_out}")
     print("per_source: " + ", ".join(f"{k}={v}" for k, v in sorted(by_source.items())))
-    print(f"seed={args.seed} min_per_source={args.min_per_source}")
+    print(f"seed={args.seed} min_per_source={args.min_per_source} relevant_pool={len(rows)} excluded_ids={len(excluded)}")
 
 
 if __name__ == "__main__":

@@ -12,8 +12,19 @@ from pathlib import Path
 from typing import Any
 
 GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
+# Gemini's OpenAI-compatible chat completions endpoint (current Google docs).
+GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 DEFAULT_CACHE_DIR = Path("data/cache/llm")
+DEFAULT_TIMEOUT = 30
 THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+
+
+class QuotaExhausted(RuntimeError):
+    """Raised when a provider reports a daily quota exhaustion (no long waits)."""
+
+
+class ModelPermissionBlocked(RuntimeError):
+    """Raised when a model is blocked for the organisation; try the next model."""
 
 
 def load_dotenv(path: str | Path = ".env") -> None:
@@ -93,7 +104,6 @@ def _validate(value: Any, schema: dict, path: str = "$") -> list[str]:
         if "maxItems" in schema and len(value) > schema["maxItems"]:
             errors.append(f"{path}: expected at most {schema['maxItems']} items")
         if schema.get("uniqueItems"):
-            # JSON-serialise for stable comparison.
             seen = set()
             for item in value:
                 key = json.dumps(item, sort_keys=True, ensure_ascii=False)
@@ -137,7 +147,6 @@ def _validate(value: Any, schema: dict, path: str = "$") -> list[str]:
             return [f"{path}: expected null"]
         return errors
 
-    # If no type declared, accept (keeps validator permissive for unknown fragments).
     return errors
 
 
@@ -190,7 +199,7 @@ def _ssl_context() -> ssl.SSLContext:
     return ctx
 
 
-def _post_json(url: str, payload: dict, api_key: str, timeout: int = 60) -> dict:
+def _post_json(url: str, payload: dict, api_key: str, timeout: int = DEFAULT_TIMEOUT) -> dict:
     body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         url,
@@ -206,6 +215,123 @@ def _post_json(url: str, payload: dict, api_key: str, timeout: int = 60) -> dict
         return json.loads(resp.read().decode("utf-8"))
 
 
+def model_chain() -> list[tuple[str, str, str]]:
+    """Return ordered (provider, model_id, api_key) triples: Groq models, then Gemini.
+
+    No keys are logged or returned by callers of this function in outputs; keys are
+    only passed to the HTTP layer.
+    """
+    load_dotenv()
+    chain: list[tuple[str, str, str]] = []
+    groq_key = os.environ.get("GROQ_API_KEY", "")
+    models_raw = os.environ.get("GROQ_MODELS", "").strip()
+    if not models_raw:
+        single = os.environ.get("GROQ_MODEL", "").strip()
+        if single:
+            models_raw = single
+    for model in [m.strip() for m in models_raw.split(",") if m.strip()]:
+        if groq_key:
+            chain.append(("groq", model, groq_key))
+
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    gemini_model = os.environ.get("GEMINI_MODEL", "").strip()
+    if gemini_key and gemini_model:
+        chain.append(("gemini", gemini_model, gemini_key))
+    return chain
+
+
+def _endpoint_for(provider: str) -> str:
+    return GEMINI_ENDPOINT if provider == "gemini" else GROQ_ENDPOINT
+
+
+def _is_per_day_429(retry_after: str | None, body: str) -> bool:
+    low = (body or "").lower()
+    if "per day" in low or "rpd" in low or "tpd" in low:
+        return True
+    try:
+        if retry_after is not None and float(retry_after) > 120:
+            return True
+    except ValueError:
+        pass
+    return False
+
+
+def _is_permission_blocked(body: str) -> bool:
+    return "model_permission_blocked_org" in (body or "").lower()
+
+
+def _post_json_with_backoff(
+    payload: dict,
+    *,
+    provider: str,
+    api_key: str,
+    timeout: int = DEFAULT_TIMEOUT,
+    min_interval_s: float = 1.0,
+    post_json=None,
+    sleep_fn=None,
+    clock=None,
+) -> dict:
+    """POST with 30s timeout, immediate QuotaExhausted on per-day 429, <=3 retries otherwise.
+
+    Raises QuotaExhausted, ModelPermissionBlocked, or RuntimeError.
+    """
+    post = post_json or _post_json
+    slp = sleep_fn or time.sleep
+    now = clock or time.time
+    global _last_call_ts
+    url = _endpoint_for(provider)
+    max_retries = 3
+    backoff = 2.0
+    for retry in range(max_retries + 1):
+        wait = min_interval_s - (now() - _last_call_ts)
+        if wait > 0:
+            slp(wait)
+        try:
+            resp = post(url, payload, api_key=api_key, timeout=timeout)
+            _last_call_ts = now()
+            return resp
+        except urllib.error.HTTPError as e:
+            _last_call_ts = now()
+            body = ""
+            try:
+                body = e.read().decode("utf-8", errors="replace")[:1000]
+            except Exception:
+                pass
+            retry_after = e.headers.get("Retry-After") if e.headers else None
+            if e.code == 403 and _is_permission_blocked(body):
+                raise ModelPermissionBlocked(f"HTTP 403 model_permission_blocked_org: {body}") from e
+            if e.code == 429:
+                if _is_per_day_429(retry_after, body):
+                    raise QuotaExhausted(
+                        "Daily quota exhausted (429 per day / RPD / TPD or Retry-After > 120s). "
+                        "Stopping now; resume later with the cache."
+                    ) from e
+                if retry < max_retries:
+                    try:
+                        sleep_s = max(float(retry_after or 0), backoff)
+                    except ValueError:
+                        sleep_s = backoff
+                    slp(min(sleep_s, 30.0))
+                    backoff = min(backoff * 2, 30.0)
+                    continue
+            if e.code in (429, 503) and retry < max_retries:
+                slp(backoff)
+                backoff = min(backoff * 2, 30.0)
+                continue
+            raise RuntimeError(f"HTTP {e.code}: {body}") from e
+        except urllib.error.URLError as e:
+            _last_call_ts = now()
+            if retry < max_retries:
+                slp(backoff)
+                backoff = min(backoff * 2, 30.0)
+                continue
+            raise
+    raise RuntimeError("Exhausted HTTP retries")
+
+
+_last_call_ts = 0.0
+
+
 def call_llm_json(
     *,
     system_prompt: str,
@@ -216,132 +342,121 @@ def call_llm_json(
     cache_dir: str | Path = DEFAULT_CACHE_DIR,
     model: str | None = None,
     api_key: str | None = None,
+    provider: str | None = None,
     max_retries: int = 2,
     min_interval_s: float = 1.0,
-    timeout: int = 60,
+    timeout: int = DEFAULT_TIMEOUT,
+    post_json=None,
+    sleep_fn=None,
+    clock=None,
+    chain: list[tuple[str, str, str]] | None = None,
 ) -> dict:
-    """
-    Call Groq chat completions and return validated JSON.
+    """Call the model chain and return schema-validated JSON.
 
-    Returns a dict with keys:
-      - ok: bool
-      - data: validated JSON object on success, else None
-      - error: message on failure
-      - cached: bool
-      - attempts: int
-      - raw: last raw model text (for debugging)
+    Return dict: ok, data, error, cached, attempts, raw, model_used, provider.
+    A per-day 429 (QuotaExhausted) stops the chain immediately.
     """
     load_dotenv()
-    model = model or os.environ.get("GROQ_MODEL")
-    api_key = api_key or os.environ.get("GROQ_API_KEY")
-    if not model:
-        raise RuntimeError("GROQ_MODEL is not set")
-    if not api_key:
-        raise RuntimeError("GROQ_API_KEY is not set")
-
     cache_dir = Path(cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
     cache_file = _cache_path(cache_dir, item_id, prompt_key)
     if cache_file.exists():
         cached = json.loads(cache_file.read_text(encoding="utf-8"))
-        # Trust cache only if it was a successful validated result.
         if cached.get("ok") and cached.get("data") is not None:
             cached["cached"] = True
             return cached
 
+    if chain is None:
+        if model and api_key:
+            chain = [(provider or "groq", model, api_key)]
+        elif model:
+            chain = [(provider or "groq", model, api_key or os.environ.get("GROQ_API_KEY", ""))]
+        else:
+            chain = model_chain()
+    if not chain:
+        raise RuntimeError("No model configured (set GROQ_MODELS/GROQ_MODEL, optionally GEMINI_API_KEY and GEMINI_MODEL)")
+
     last_error = None
     last_raw = ""
     attempts = 0
-    # Total tries = 1 initial + max_retries retries on invalid JSON/parse/validation.
-    for attempt in range(max_retries + 1):
-        attempts = attempt + 1
+    errors_seen: list[str] = []
+    for prov, model_id, key in chain:
+        if not key:
+            continue
         payload = {
-            "model": model,
+            "model": model_id,
             "temperature": 0,
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            # Ask for JSON output. json_object is broadly supported on Groq.
             "response_format": {"type": "json_object"},
         }
-        try:
-            resp = _post_json_with_backoff(payload, api_key=api_key, timeout=timeout, min_interval_s=min_interval_s)
-            content = (
-                resp.get("choices", [{}])[0]
-                .get("message", {})
-                .get("content", "")
-            )
-            last_raw = content if isinstance(content, str) else json.dumps(content, ensure_ascii=False)
-            parsed = _extract_json(last_raw)
-            ok, errors = validate_json(parsed, schema)
-            if ok:
-                result = {
-                    "ok": True,
-                    "data": parsed,
-                    "error": None,
+        for attempt in range(max_retries + 1):
+            attempts += 1
+            try:
+                resp = _post_json_with_backoff(
+                    payload,
+                    provider=prov,
+                    api_key=key,
+                    timeout=timeout,
+                    min_interval_s=min_interval_s,
+                    post_json=post_json,
+                    sleep_fn=sleep_fn,
+                    clock=clock,
+                )
+                content = (
+                    resp.get("choices", [{}])[0]
+                    .get("message", {})
+                    .get("content", "")
+                )
+                last_raw = content if isinstance(content, str) else json.dumps(content, ensure_ascii=False)
+                parsed = _extract_json(last_raw)
+                ok, errors = validate_json(parsed, schema)
+                if ok:
+                    result = {
+                        "ok": True,
+                        "data": parsed,
+                        "error": None,
+                        "cached": False,
+                        "attempts": attempts,
+                        "raw": last_raw,
+                        "model_used": model_id,
+                        "provider": prov,
+                    }
+                    cache_file.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+                    return result
+                last_error = "Schema validation failed: " + "; ".join(errors[:8])
+                errors_seen.append(last_error)
+            except QuotaExhausted as e:
+                # Stop immediately: no long waits, no further models.
+                return {
+                    "ok": False,
+                    "data": None,
+                    "error": str(e),
                     "cached": False,
                     "attempts": attempts,
                     "raw": last_raw,
+                    "model_used": model_id,
+                    "provider": prov,
+                    "quota_exhausted": True,
                 }
-                cache_file.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-                return result
-            last_error = "Schema validation failed: " + "; ".join(errors[:8])
-        except Exception as e:  # noqa: BLE001 - surface as a controlled failure
-            last_error = f"{type(e).__name__}: {e}"
+            except ModelPermissionBlocked as e:
+                errors_seen.append(str(e))
+                last_error = str(e)
+                break  # skip this model, try the next one
+            except Exception as e:  # noqa: BLE001 - controlled failure
+                last_error = f"{type(e).__name__}: {e}"
+                errors_seen.append(last_error)
 
-    result = {
+    return {
         "ok": False,
         "data": None,
         "error": last_error or "Unknown error",
         "cached": False,
         "attempts": attempts,
         "raw": last_raw,
+        "model_used": None,
+        "provider": None,
+        "errors": errors_seen,
     }
-    # Cache failures too? No - failures should be retryable on next run (e.g. after prompt/schema fix).
-    return result
-
-
-_last_call_ts = 0.0
-
-
-def _post_json_with_backoff(payload: dict, *, api_key: str, timeout: int, min_interval_s: float) -> dict:
-    """POST with exponential backoff on 429/503 and basic rate spacing."""
-    global _last_call_ts
-    max_attempts = 5
-    backoff = 2.0
-    for attempt in range(max_attempts):
-        # Respect a minimum interval between calls (free-tier friendliness).
-        now = time.time()
-        wait = min_interval_s - (now - _last_call_ts)
-        if wait > 0:
-            time.sleep(wait)
-        try:
-            resp = _post_json(GROQ_ENDPOINT, payload, api_key=api_key, timeout=timeout)
-            _last_call_ts = time.time()
-            return resp
-        except urllib.error.HTTPError as e:
-            _last_call_ts = time.time()
-            body = ""
-            try:
-                body = e.read().decode("utf-8", errors="replace")[:500]
-            except Exception:
-                pass
-            if e.code in (429, 503) and attempt < max_attempts - 1:
-                retry_after = e.headers.get("Retry-After")
-                if retry_after and retry_after.isdigit():
-                    sleep_s = max(float(retry_after), backoff)
-                else:
-                    sleep_s = backoff
-                time.sleep(sleep_s)
-                backoff = min(backoff * 2, 30.0)
-                continue
-            raise RuntimeError(f"HTTP {e.code}: {body}") from e
-        except urllib.error.URLError as e:
-            _last_call_ts = time.time()
-            if attempt < max_attempts - 1:
-                time.sleep(backoff)
-                backoff = min(backoff * 2, 30.0)
-                continue
-            raise
-    raise RuntimeError("Exhausted HTTP retries")

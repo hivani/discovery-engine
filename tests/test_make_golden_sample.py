@@ -5,6 +5,8 @@ from pathlib import Path
 
 from pipeline.make_golden_sample import (
     load_codebook,
+    load_exclude_ids,
+    relevant_rows_only,
     select_golden_sample,
     write_codebook_md,
     write_golden_blind,
@@ -73,6 +75,21 @@ class MakeGoldenSampleTests(unittest.TestCase):
         self.assertEqual(list(r[0].keys()), ["id", "relevant", "main_theme_id", "all_theme_ids", "group_type", "speaker_role", "notes"])
         self.assertTrue(all(v == "" for k, v in r[0].items() if k != "id"))
         self.assertIn("`t1` (T1): desc", md.read_text(encoding="utf-8"))
+
+
+    def test_exclude_ids_and_relevant_only_filter(self):
+        rows = make_rows()
+        tagged = [{**r, "llm_ok": True, "verified_tag": {"relevant": i % 2 == 0}} for i, r in enumerate(rows)]
+        pool = relevant_rows_only(tagged)
+        self.assertEqual(len(pool), 10)
+        tmp = Path("/tmp/discovery-engine-golden-exclude-test")
+        tmp.mkdir(parents=True, exist_ok=True)
+        excl = tmp / "corrections.csv"
+        excl.write_text("id,field,ai_value,corrected_value,reason\nP000,group_type,x,y,r\n", encoding="utf-8")
+        self.assertEqual(load_exclude_ids(excl), {"P000"})
+        sel = select_golden_sample(pool, n=5, seed=42, min_per_source=1, exclude_ids={"P000"})
+        self.assertNotIn("P000", [r["id"] for r in sel])
+        self.assertEqual(len(sel), 5)
 
 
 if __name__ == "__main__":

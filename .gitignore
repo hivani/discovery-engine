@@ -232,3 +232,10 @@ data/clean/*
 data/cache/
 !data/raw/sample_milestone1.csv
 .DS_Store
+collected*.csv
+raw_data.csv
+data/raw/combined.csv
+data/golden/golden_blind.csv
+data/review/
+data/survey/
+docs/BUILD_LOG.md

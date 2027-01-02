@@ -397,7 +397,7 @@ def build_report(
                 "codebook": str(DEFAULT_CODEBOOK),
                 "corrections": str(DEFAULT_CORRECTIONS),
             },
-            "note": "Counts are 'at least' because the model may miss themes; quote-verified themes only. 'AI only' uses tagged_verified.jsonl as-is; 'after human corrections' applies data/corrections.csv on top (file not modified). Pooled equal-weight uses only sources with >=8 relevant items; others listed as excluded (too few). Percentages suppressed as n<5 for cells with denominator < 5.",
+            "note": "Counts are 'at least' because the model may miss themes; quote-verified themes only. 'AI only' uses the tagged file named in meta.inputs as-is; 'after human corrections' applies data/corrections.csv on top (file not modified). Pooled equal-weight uses only sources with >=8 relevant items; others listed as excluded (too few). Percentages suppressed as n<5 for cells with denominator < 5.",
         },
         "totals": {
             **totals,
